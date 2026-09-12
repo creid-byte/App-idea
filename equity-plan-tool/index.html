@@ -1,0 +1,1497 @@
+<title>Equity Power Plan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+<style>
+  :root {
+    color-scheme: light;
+    --bg: #f3f6f4;
+    --surface: #ffffff;
+    --surface-2: #e9f0ec;
+    --ink: #14211b;
+    --ink-2: #55635c;
+    --ink-3: #82908a;
+    --line: #d8e0db;
+    --line-soft: #e8eeea;
+    --accent: #1b5e4a;
+    --accent-ink: #ffffff;
+    --accent-soft: #dcece4;
+    --good: #0ca30c;
+    --good-soft: #e3f4e3;
+    --warn: #c98500;
+    --warn-soft: #fbf0d5;
+    --crit: #d03b3b;
+    --crit-soft: #fae1e1;
+    --s1: #2a78d6;
+    --s2: #eb6834;
+    --s3: #1baf7a;
+    --grid: #e4eae6;
+    --shadow: 0 1px 2px rgba(20,33,27,.06), 0 8px 24px rgba(20,33,27,.06);
+    --radius: 10px;
+    --display: "Fraunces", Georgia, "Times New Roman", serif;
+    --body: "Instrument Sans", "Segoe UI", Helvetica, Arial, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+      --bg: #0f1412;
+      --surface: #1c211f;
+      --surface-2: #242b28;
+      --ink: #f1f5f2;
+      --ink-2: #b5c1ba;
+      --ink-3: #8a958f;
+      --line: #2f3834;
+      --line-soft: #283029;
+      --accent: #63bd9b;
+      --accent-ink: #0f1412;
+      --accent-soft: #1f3a30;
+      --good: #34c234;
+      --good-soft: #1d3320;
+      --warn: #fab219;
+      --warn-soft: #3d3218;
+      --crit: #e66767;
+      --crit-soft: #3f2222;
+      --s1: #3987e5;
+      --s2: #d95926;
+      --s3: #199e70;
+      --grid: #2c3531;
+      --shadow: 0 1px 2px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.3);
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #0f1412;
+    --surface: #1c211f;
+    --surface-2: #242b28;
+    --ink: #f1f5f2;
+    --ink-2: #b5c1ba;
+    --ink-3: #8a958f;
+    --line: #2f3834;
+    --line-soft: #283029;
+    --accent: #63bd9b;
+    --accent-ink: #0f1412;
+    --accent-soft: #1f3a30;
+    --good: #34c234;
+    --good-soft: #1d3320;
+    --warn: #fab219;
+    --warn-soft: #3d3218;
+    --crit: #e66767;
+    --crit-soft: #3f2222;
+    --s1: #3987e5;
+    --s2: #d95926;
+    --s3: #199e70;
+    --grid: #2c3531;
+    --shadow: 0 1px 2px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.3);
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--body);
+    font-size: 15px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, h4 { margin: 0; text-wrap: balance; }
+  p { margin: 0; }
+  button, input, select { font: inherit; color: inherit; }
+  a { color: var(--accent); }
+  .num { font-variant-numeric: tabular-nums; }
+  .eyebrow {
+    font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase;
+    color: var(--ink-3); font-weight: 600;
+  }
+
+  /* ---------- Top bar ---------- */
+  .topbar {
+    position: sticky; top: 0; z-index: 20;
+    background: var(--surface);
+    border-bottom: 1px solid var(--line);
+    padding-block: 10px;
+    padding-inline: 20px;
+  }
+  .topbar-inner {
+    max-width: 1240px; margin: 0 auto;
+    display: flex; align-items: center; gap: 18px; flex-wrap: wrap;
+  }
+  .brand { display: flex; flex-direction: column; line-height: 1.2; min-width: 170px; }
+  .brand .name { font-family: var(--display); font-size: 19px; font-weight: 600; color: var(--ink); }
+  .brand .client { font-size: 12.5px; color: var(--ink-3); }
+  .tabs { display: flex; gap: 4px; background: var(--surface-2); padding: 4px; border-radius: 999px; }
+  .tab {
+    border: 0; background: transparent; padding: 7px 16px; border-radius: 999px;
+    cursor: pointer; font-weight: 500; color: var(--ink-2);
+  }
+  .tab[aria-selected="true"] { background: var(--surface); color: var(--ink); box-shadow: var(--shadow); }
+  .tab:focus-visible, .btn:focus-visible, input:focus-visible, select:focus-visible {
+    outline: 2px solid var(--accent); outline-offset: 2px;
+  }
+  .actions { margin-left: auto; display: flex; gap: 8px; flex-wrap: wrap; }
+  .btn {
+    border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+    padding: 7px 13px; border-radius: 8px; cursor: pointer; font-weight: 500; font-size: 13.5px;
+  }
+  .btn:hover { border-color: var(--ink-3); }
+  .btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+  .btn.primary:hover { filter: brightness(1.08); }
+  .btn.quiet { border-color: transparent; color: var(--ink-2); }
+
+  main { max-width: 1240px; margin: 0 auto; padding-block: 26px 80px; padding-inline: 20px; }
+
+  /* ---------- Inputs view ---------- */
+  .inputs-layout { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 26px; align-items: start; }
+  @media (max-width: 960px) { .inputs-layout { grid-template-columns: minmax(0, 1fr); } }
+
+  .intro { margin-bottom: 20px; max-width: 68ch; }
+  .intro h1 { font-family: var(--display); font-size: 30px; font-weight: 600; line-height: 1.15; margin-bottom: 8px; }
+  .intro p { color: var(--ink-2); }
+
+  .group {
+    border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface);
+    padding: 0; margin: 0 0 16px;
+  }
+  .group > summary {
+    list-style: none; cursor: pointer; padding: 14px 18px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .group > summary::-webkit-details-marker { display: none; }
+  .group > summary h2 { font-family: var(--display); font-size: 19px; font-weight: 600; }
+  .group > summary .sub { color: var(--ink-3); font-size: 13px; margin-left: auto; text-align: right; }
+  .group > summary::before {
+    content: ""; width: 8px; height: 8px; border-right: 2px solid var(--ink-3); border-bottom: 2px solid var(--ink-3);
+    transform: rotate(-45deg); transition: transform .15s; flex: none;
+  }
+  .group[open] > summary::before { transform: rotate(45deg); }
+  .group[open] > summary { border-bottom: 1px solid var(--line-soft); }
+  .fields { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px 18px; padding: 16px 18px 20px; }
+  @media (max-width: 720px) { .fields { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 460px) { .fields { grid-template-columns: minmax(0, 1fr); } }
+  .field { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+  .field.wide { grid-column: 1 / -1; }
+  .field label { font-size: 13px; font-weight: 600; color: var(--ink-2); }
+  .field .hint { font-size: 12px; color: var(--ink-3); line-height: 1.35; }
+  .ctl { display: flex; align-items: stretch; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); overflow: hidden; }
+  .ctl:focus-within { border-color: var(--accent); }
+  .ctl .pre, .ctl .post { padding: 0 9px; display: flex; align-items: center; color: var(--ink-3); background: var(--surface-2); font-size: 13px; }
+  .ctl input, .ctl select { flex: 1; min-width: 0; border: 0; background: transparent; padding: 8px 10px; font-variant-numeric: tabular-nums; }
+  .ctl input:focus, .ctl select:focus { outline: none; }
+  .seg { display: flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+  .seg button { flex: 1; border: 0; background: var(--surface); padding: 8px; cursor: pointer; color: var(--ink-2); }
+  .seg button + button { border-left: 1px solid var(--line); }
+  .seg button[aria-pressed="true"] { background: var(--accent-soft); color: var(--ink); font-weight: 600; }
+
+  .side { position: sticky; top: 74px; display: flex; flex-direction: column; gap: 14px; }
+  @media (max-width: 960px) { .side { position: static; } }
+  .panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 18px; }
+  .panel h3 { font-family: var(--display); font-size: 17px; font-weight: 600; margin-bottom: 10px; }
+  .kv { display: grid; grid-template-columns: 1fr auto; gap: 7px 12px; font-size: 14px; }
+  .kv dt { color: var(--ink-2); }
+  .kv dd { margin: 0; text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .score-row { display: grid; grid-template-columns: 1fr auto; gap: 8px 10px; align-items: center; font-size: 13.5px; }
+  .dots { display: inline-flex; gap: 3px; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--line); }
+  .dot.good { background: var(--good); }
+  .dot.warn { background: var(--warn); }
+  .dot.gap { background: var(--crit); }
+  .legend-status { display: flex; gap: 12px; flex-wrap: wrap; font-size: 12px; color: var(--ink-3); margin-top: 10px; }
+  .legend-status span { display: inline-flex; align-items: center; gap: 5px; }
+
+  /* ---------- Chips ---------- */
+  .chip {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 3px 10px 3px 7px; border-radius: 999px; font-size: 12.5px; font-weight: 600;
+    background: var(--surface-2); color: var(--ink-2);
+  }
+  .chip .ic {
+    width: 16px; height: 16px; border-radius: 50%; display: inline-grid; place-items: center;
+    font-size: 10px; font-weight: 700; color: #fff; flex: none;
+  }
+  .chip.good { background: var(--good-soft); color: var(--ink); } .chip.good .ic { background: var(--good); }
+  .chip.warn { background: var(--warn-soft); color: var(--ink); } .chip.warn .ic { background: var(--warn); color: #1a1400; }
+  .chip.gap  { background: var(--crit-soft); color: var(--ink); } .chip.gap .ic { background: var(--crit); }
+
+  /* ---------- Deck ---------- */
+  .deck { display: flex; flex-direction: column; gap: 22px; max-width: 1000px; margin: 0 auto; }
+  .deck-tools { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; max-width: 1000px; margin: 0 auto 8px; color: var(--ink-2); font-size: 13.5px; }
+  .slide {
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 40px 44px 36px; position: relative; box-shadow: var(--shadow);
+  }
+  @media (max-width: 600px) { .slide { padding: 26px 20px; } }
+  .slide-no { position: absolute; top: 18px; right: 22px; font-size: 12px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+  .slide h2 { font-family: var(--display); font-size: 30px; font-weight: 600; line-height: 1.15; margin: 6px 0 6px; }
+  .slide .lede { color: var(--ink-2); max-width: 66ch; font-size: 16px; }
+  .cover { padding: 56px 44px; }
+  .cover h1 { font-family: var(--display); font-size: 44px; font-weight: 600; line-height: 1.08; margin: 10px 0 14px; max-width: 16ch; }
+  .cover .arrow-line { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; margin-top: 26px; font-family: var(--display); font-size: 20px; color: var(--ink-2); }
+  .cover .arrow-line b { color: var(--ink); font-weight: 600; }
+  .cover .arrow-line .sep { color: var(--accent); }
+  .cover .areas { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px; }
+  .cover .areas span { background: var(--accent-soft); color: var(--ink); padding: 6px 12px; border-radius: 999px; font-size: 13.5px; font-weight: 500; }
+  .cover .meta { margin-top: 30px; color: var(--ink-3); font-size: 13px; }
+
+  .tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 22px 0 6px; }
+  @media (max-width: 760px) { .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .tile { background: var(--surface-2); border-radius: 8px; padding: 14px 16px; min-width: 0; }
+  .tile .lbl { font-size: 12.5px; color: var(--ink-2); font-weight: 500; }
+  .tile .val { font-family: var(--display); font-size: 27px; font-weight: 600; line-height: 1.15; margin-top: 3px; }
+  .tile .sub { font-size: 12px; color: var(--ink-3); margin-top: 4px; }
+
+  .figs { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-top: 24px; }
+  @media (max-width: 760px) { .figs { grid-template-columns: minmax(0, 1fr); } }
+  .fig { min-width: 0; }
+  .fig h3 { font-size: 14.5px; font-weight: 600; margin-bottom: 2px; }
+  .fig .cap { font-size: 12.5px; color: var(--ink-3); margin-bottom: 10px; }
+  .fig svg { width: 100%; height: auto; display: block; overflow: visible; }
+  .legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: 12.5px; color: var(--ink-2); margin-top: 8px; }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .sw { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
+  .sw.line { height: 2px; width: 16px; border-radius: 1px; }
+  .barlist { display: grid; grid-template-columns: auto 1fr auto; gap: 8px 12px; align-items: center; font-size: 13.5px; }
+  .barlist .track { height: 14px; background: var(--surface-2); border-radius: 3px; overflow: hidden; }
+  .barlist .bar { height: 100%; background: var(--s1); border-radius: 0 3px 3px 0; }
+  .barlist .v { font-variant-numeric: tabular-nums; font-weight: 600; text-align: right; }
+  .barlist .y { color: var(--ink-2); }
+  .meter { position: relative; height: 12px; background: var(--surface-2); border-radius: 3px; margin-top: 10px; overflow: visible; }
+  .meter .fill { height: 100%; border-radius: 3px; background: var(--s1); }
+  .meter .mark { position: absolute; top: -5px; width: 2px; height: 22px; background: var(--ink); }
+  .meter-lbl { display: flex; justify-content: space-between; font-size: 12px; color: var(--ink-3); margin-top: 6px; }
+
+  .three { display: grid; grid-template-columns: 1.1fr 1fr 1.1fr; gap: 20px; margin-top: 26px; }
+  @media (max-width: 820px) { .three { grid-template-columns: minmax(0, 1fr); } }
+  .col h3 { font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); font-weight: 600; padding-bottom: 8px; border-bottom: 1px solid var(--line); margin-bottom: 12px; }
+  .facts { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+  .facts li { display: grid; grid-template-columns: 1fr auto; gap: 10px; font-size: 14px; align-items: baseline; }
+  .facts li .k { color: var(--ink-2); }
+  .facts li .v { font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .couldbe { background: var(--accent-soft); border-radius: 8px; padding: 18px; height: 100%; }
+  .couldbe .big { font-family: var(--display); font-size: 34px; font-weight: 600; line-height: 1.05; color: var(--ink); }
+  .couldbe .big small { font-size: 14px; font-family: var(--body); font-weight: 500; color: var(--ink-2); display: block; margin-top: 4px; }
+  .couldbe p { margin-top: 12px; font-size: 14px; color: var(--ink); }
+  .missing { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+  .missing li { display: grid; grid-template-columns: 18px 1fr; gap: 9px; align-items: start; font-size: 14px; }
+  .missing li .ic { width: 16px; height: 16px; border-radius: 50%; display: grid; place-items: center; font-size: 10px; font-weight: 700; color: #fff; margin-top: 3px; }
+  .missing li.gap .ic { background: var(--crit); }
+  .missing li.warn .ic { background: var(--warn); color: #1a1400; }
+  .missing li b { display: block; font-weight: 600; }
+  .missing li span { color: var(--ink-2); }
+  .missing .none { color: var(--ink-3); font-style: italic; }
+  .well { margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--line-soft); display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .well .lbl { font-size: 12.5px; color: var(--ink-3); font-weight: 600; margin-right: 4px; }
+
+  .scorecard { width: 100%; border-collapse: collapse; margin-top: 22px; font-size: 14px; }
+  .scorecard th { text-align: left; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); padding: 0 10px 10px 0; border-bottom: 1px solid var(--line); font-weight: 600; }
+  .scorecard td { padding: 12px 10px 12px 0; border-bottom: 1px solid var(--line-soft); vertical-align: top; }
+  .scorecard td.n { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; white-space: nowrap; }
+  .scorecard th.n { text-align: right; }
+  .scorecard .area { font-weight: 600; }
+  .table-wrap { overflow-x: auto; }
+  .next { margin-top: 26px; background: var(--accent-soft); border-radius: 8px; padding: 18px 20px; }
+  .next h3 { font-family: var(--display); font-size: 19px; font-weight: 600; margin-bottom: 6px; }
+  .fine { font-size: 12px; color: var(--ink-3); margin-top: 22px; max-width: 80ch; }
+
+  /* ---------- Notes view ---------- */
+  .notes { max-width: 1000px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
+  .note-area h2 { font-family: var(--display); font-size: 22px; font-weight: 600; margin-bottom: 4px; }
+  .note-area .sub { color: var(--ink-3); font-size: 13px; margin-bottom: 12px; }
+  .note-item { display: grid; grid-template-columns: 130px 1fr; gap: 14px; padding: 12px 0; border-top: 1px solid var(--line-soft); font-size: 14px; }
+  @media (max-width: 600px) { .note-item { grid-template-columns: minmax(0, 1fr); gap: 6px; } }
+  .note-item .t { font-weight: 600; }
+  .note-item .d { color: var(--ink-2); }
+  .note-item .p { margin-top: 6px; font-size: 13.5px; }
+  .note-item .p b { color: var(--accent); }
+  .private-tag { display: inline-block; background: var(--crit-soft); color: var(--ink); font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; padding: 3px 8px; border-radius: 4px; }
+
+  /* ---------- Tooltip & dialog ---------- */
+  .tip {
+    position: fixed; pointer-events: none; z-index: 50;
+    background: var(--ink); color: var(--bg); padding: 6px 9px; border-radius: 6px;
+    font-size: 12.5px; line-height: 1.35; white-space: nowrap; box-shadow: var(--shadow);
+  }
+  dialog { border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); color: var(--ink); padding: 20px; width: min(680px, calc(100vw - 32px)); }
+  dialog::backdrop { background: rgba(0,0,0,.35); }
+  dialog h3 { font-family: var(--display); font-size: 20px; font-weight: 600; margin-bottom: 6px; }
+  dialog p { color: var(--ink-2); font-size: 13.5px; margin-bottom: 10px; }
+  dialog textarea { width: 100%; min-height: 220px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; border: 1px solid var(--line); border-radius: 8px; padding: 10px; background: var(--bg); color: var(--ink); resize: vertical; }
+  .dialog-actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 12px; flex-wrap: wrap; }
+  .toast { position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%); background: var(--ink); color: var(--bg); padding: 9px 16px; border-radius: 999px; font-size: 13.5px; z-index: 60; opacity: 0; transition: opacity .2s; }
+  .toast.show { opacity: 1; }
+
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+  @media print {
+    body { background: #fff; color: #111; }
+    .topbar, #view-inputs, #view-notes, .deck-tools, .tip, .toast { display: none !important; }
+    main { padding: 0; max-width: none; }
+    #view-deck { display: block !important; }
+    .deck { gap: 0; max-width: none; }
+    .slide { break-after: page; border: 0; box-shadow: none; border-radius: 0; padding: 24px 8px; }
+    .slide:last-child { break-after: auto; }
+  }
+</style>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <span class="name">Equity Power Plan</span>
+      <span class="client" id="brandClient">Draft plan builder</span>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Views">
+      <button class="tab" role="tab" id="tab-inputs" aria-selected="true" data-view="inputs">Inputs</button>
+      <button class="tab" role="tab" id="tab-deck" aria-selected="false" data-view="deck">Presentation</button>
+      <button class="tab" role="tab" id="tab-notes" aria-selected="false" data-view="notes">Advisor notes</button>
+    </div>
+    <div class="actions">
+      <button class="btn quiet" id="btnSample" type="button">Load sample client</button>
+      <button class="btn quiet" id="btnClear" type="button">Start blank</button>
+      <button class="btn" id="btnJson" type="button">Save / load</button>
+      <button class="btn primary" id="btnPrint" type="button">Print deck</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section id="view-inputs">
+    <div class="inputs-layout">
+      <div>
+        <div class="intro">
+          <h1>Plug in their numbers. Get a draft plan you can present.</h1>
+          <p>Fill in what you learned in the first meeting. The Presentation tab builds the second-meeting deck: where they are today, where they could be, and what might be missing across the five Power Plan areas. Nothing here leaves this browser unless you copy it out.</p>
+        </div>
+        <form id="form" autocomplete="off"></form>
+      </div>
+      <aside class="side">
+        <div class="panel">
+          <h3>Live snapshot</h3>
+          <dl class="kv" id="snapshot"></dl>
+        </div>
+        <div class="panel">
+          <h3>Power Plan read</h3>
+          <div class="score-row" id="scoreRows"></div>
+          <div class="legend-status">
+            <span><i class="dot good"></i>Doing well</span>
+            <span><i class="dot warn"></i>Worth a look</span>
+            <span><i class="dot gap"></i>Potential gap</span>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section id="view-deck" hidden>
+    <div class="deck-tools">
+      <span>Client-facing. Numbers are rounded and labeled as estimates. Advisor detail stays on the notes tab.</span>
+      <button class="btn" type="button" id="btnPrint2">Print or save as PDF</button>
+    </div>
+    <div class="deck" id="deck"></div>
+  </section>
+
+  <section id="view-notes" hidden>
+    <div class="notes" id="notes"></div>
+  </section>
+</main>
+
+<dialog id="jsonDialog">
+  <h3>Save or load this client</h3>
+  <p>Copy this text somewhere safe to save. Paste a saved copy here and press Load to bring a client back.</p>
+  <textarea id="jsonText" spellcheck="false"></textarea>
+  <div class="dialog-actions">
+    <button class="btn quiet" type="button" id="jsonClose">Close</button>
+    <button class="btn" type="button" id="jsonCopy">Copy to clipboard</button>
+    <button class="btn primary" type="button" id="jsonLoad">Load from text</button>
+  </div>
+</dialog>
+<div class="tip" id="tip" hidden></div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* =========================================================
+     1. INPUT SCHEMA - every question the advisor answers
+     ========================================================= */
+  const YN = 'yn';
+  const SCHEMA = [
+    { id: 'who', title: 'Who they are', fields: [
+      { k: 'firstName', l: 'First name', t: 'text' },
+      { k: 'partnerName', l: 'Partner first name', t: 'text', h: 'Leave blank if single' },
+      { k: 'age', l: 'Age', t: 'num' },
+      { k: 'profession', l: 'Profession', t: 'text', h: 'e.g. clinical pharmacist, PT, RN, physician' },
+      { k: 'employer', l: 'Employer type', t: 'text', h: 'e.g. public biotech, med-device company' },
+      { k: 'filingStatus', l: 'Tax filing status', t: 'select', o: [['single', 'Single'], ['mfj', 'Married filing jointly'], ['hoh', 'Head of household']] },
+      { k: 'kids', l: 'Children under 18', t: 'num' },
+      { k: 'stateRate', l: 'State income tax rate', t: 'pct', h: 'Rough flat rate is fine. 0 for no-tax states.' },
+    ]},
+    { id: 'pay', title: 'Pay and spending', fields: [
+      { k: 'baseSalary', l: 'Base salary', t: 'money' },
+      { k: 'bonus', l: 'Annual cash bonus', t: 'money' },
+      { k: 'partnerIncome', l: 'Partner income', t: 'money' },
+      { k: 'otherIncome', l: 'Other income', t: 'money', h: 'Rental, side work, etc.' },
+      { k: 'monthlyExpenses', l: 'Monthly spending', t: 'money', h: 'Everything they spend, including mortgage' },
+    ]},
+    { id: 'equity', title: 'Equity compensation', fields: [
+      { k: 'rsuUnvested', l: 'Unvested RSU value', t: 'money', h: 'At today\'s share price' },
+      { k: 'rsuYears', l: 'Years left to vest', t: 'num', h: 'Spread evenly across these years' },
+      { k: 'rsuRefresh', l: 'Expected new grant per year', t: 'money', h: 'Annual refresh grants, if any' },
+      { k: 'stockVested', l: 'Vested company shares held', t: 'money', h: 'Value of shares they already own' },
+      { k: 'stockBasis', l: 'Cost basis of those shares', t: 'money', h: 'What the shares were worth when received' },
+      { k: 'rsuPlan', l: 'Written plan for vested shares', t: YN, h: 'Do they know what they do when shares vest?' },
+      { k: 'esppEnrolled', l: 'Enrolled in ESPP', t: YN },
+      { k: 'esppPct', l: 'ESPP contribution', t: 'pct', h: 'Percent of salary' },
+      { k: 'esppDiscount', l: 'ESPP discount', t: 'pct', h: 'Usually 10 to 15' },
+      { k: 'esppLookback', l: 'ESPP has lookback', t: YN },
+      { k: 'esppShares', l: 'ESPP shares held', t: 'money', h: 'Value of shares bought through the plan' },
+      { k: 'optType', l: 'Stock options', t: 'select', o: [['none', 'None'], ['ISO', 'ISO (incentive)'], ['NSO', 'NSO (non-qualified)']] },
+      { k: 'optCount', l: 'Options granted', t: 'num', h: 'Number of shares under option' },
+      { k: 'optVested', l: 'Options vested', t: 'num' },
+      { k: 'optStrike', l: 'Strike price', t: 'money' },
+      { k: 'sharePrice', l: 'Current share price', t: 'money' },
+    ]},
+    { id: 'assets', title: 'Savings and accounts', fields: [
+      { k: 'cash', l: 'Cash and savings', t: 'money' },
+      { k: 'taxable', l: 'Brokerage (not company stock)', t: 'money' },
+      { k: 'pretax', l: 'Pre-tax retirement', t: 'money', h: '401(k), 403(b), traditional IRA' },
+      { k: 'roth', l: 'Roth accounts', t: 'money' },
+      { k: 'hsa', l: 'HSA balance', t: 'money' },
+      { k: 'college', l: '529 / college savings', t: 'money' },
+      { k: 'home', l: 'Home value', t: 'money' },
+      { k: 'otherAssets', l: 'Other assets', t: 'money' },
+      { k: 'k401Pct', l: '401(k) contribution', t: 'pct', h: 'Percent of salary' },
+      { k: 'matchPct', l: 'Employer match up to', t: 'pct', h: 'Percent of salary the employer will match' },
+      { k: 'hsaEligible', l: 'On a high-deductible health plan', t: YN },
+      { k: 'hsaAnnual', l: 'HSA contribution per year', t: 'money' },
+      { k: 'rothIra', l: 'Roth IRA contribution per year', t: 'money' },
+      { k: 'taxableMonthly', l: 'Monthly investing outside work plans', t: 'money' },
+      { k: 'megaBackdoor', l: '401(k) allows after-tax contributions', t: YN, h: 'Ask HR or check the plan summary' },
+    ]},
+    { id: 'debts', title: 'Debts', fields: [
+      { k: 'mortgage', l: 'Mortgage balance', t: 'money' },
+      { k: 'mortgageRate', l: 'Mortgage rate', t: 'pct' },
+      { k: 'studentLoans', l: 'Student loans', t: 'money' },
+      { k: 'studentRate', l: 'Student loan rate', t: 'pct' },
+      { k: 'otherDebt', l: 'Other debt', t: 'money' },
+      { k: 'otherDebtRate', l: 'Other debt rate', t: 'pct' },
+    ]},
+    { id: 'protect', title: 'Protection', fields: [
+      { k: 'lifeGroupX', l: 'Group life insurance', t: 'x', h: 'Multiple of salary through work' },
+      { k: 'lifeOwn', l: 'Own life insurance', t: 'money', h: 'Policies they own outside work' },
+      { k: 'disGroupPct', l: 'Group disability pays', t: 'pct', h: 'Percent of base salary' },
+      { k: 'disGroupCap', l: 'Group disability monthly cap', t: 'money' },
+      { k: 'disOwn', l: 'Own disability monthly benefit', t: 'money' },
+      { k: 'disOwnOcc', l: 'Own-occupation definition', t: YN, h: 'Pays if they can\'t do their specific job' },
+      { k: 'umbrella', l: 'Umbrella liability coverage', t: 'money' },
+    ]},
+    { id: 'estate', title: 'Estate documents', fields: [
+      { k: 'hasWill', l: 'Will', t: YN },
+      { k: 'hasTrust', l: 'Living trust', t: YN },
+      { k: 'hasPOA', l: 'Financial power of attorney', t: YN },
+      { k: 'hasDirective', l: 'Healthcare directive', t: YN },
+      { k: 'benesReviewed', l: 'Beneficiaries reviewed in last 3 years', t: YN },
+      { k: 'guardian', l: 'Guardian named for kids', t: YN },
+    ]},
+    { id: 'tax', title: 'Taxes', fields: [
+      { k: 'rsuWithhold', l: 'RSU withholding rate', t: 'pct', h: 'Most employers use the 22% flat rate' },
+      { k: 'estPayments', l: 'Makes estimated tax payments', t: YN },
+      { k: 'charitable', l: 'Charitable giving per year', t: 'money' },
+      { k: 'tlh', l: 'Harvests losses in brokerage', t: YN },
+      { k: 'plannedSale', l: 'Plans to sell company stock in 12 months', t: YN },
+      { k: 'lastRefund', l: 'Last tax bill or refund', t: 'select', o: [['unknown', 'Not sure'], ['refund', 'Got a refund'], ['owed', 'Owed money'], ['owedBig', 'Owed a lot, with penalty']] },
+    ]},
+    { id: 'assume', title: 'Assumptions and limits', sub: 'Editable. Check the tax figures each January.', open: false, fields: [
+      { k: 'taxYear', l: 'Tax year for limits', t: 'text' },
+      { k: 'growth', l: 'Investment growth per year', t: 'pct' },
+      { k: 'retireAge', l: 'Target retirement age', t: 'num' },
+      { k: 'efMonths', l: 'Emergency fund target (months)', t: 'num' },
+      { k: 'lifeMult', l: 'Life insurance: years of income', t: 'x' },
+      { k: 'disTarget', l: 'Disability target', t: 'pct', h: 'Percent of total pay to replace' },
+      { k: 'concMax', l: 'Max company stock share', t: 'pct', h: 'Of investable assets' },
+      { k: 'umbrellaAt', l: 'Umbrella suggested above net worth', t: 'money' },
+      { k: 'k401Limit', l: '401(k) employee limit', t: 'money' },
+      { k: 'k401Catchup', l: '401(k) catch-up (50+)', t: 'money' },
+      { k: 'k401Total', l: '401(k) total limit (all sources)', t: 'money' },
+      { k: 'iraLimit', l: 'IRA limit', t: 'money' },
+      { k: 'hsaSingle', l: 'HSA limit (self)', t: 'money' },
+      { k: 'hsaFamily', l: 'HSA limit (family)', t: 'money' },
+      { k: 'esppMax', l: 'ESPP annual purchase max', t: 'money' },
+      { k: 'stdSingle', l: 'Standard deduction (single)', t: 'money' },
+      { k: 'stdMFJ', l: 'Standard deduction (joint)', t: 'money' },
+      { k: 'stdHOH', l: 'Standard deduction (head of household)', t: 'money' },
+      { k: 'rothSingle', l: 'Roth IRA phase-out starts (single)', t: 'money' },
+      { k: 'rothMFJ', l: 'Roth IRA phase-out starts (joint)', t: 'money' },
+      { k: 'ssWage', l: 'Social Security wage base', t: 'money' },
+      { k: 'estateExempt', l: 'Estate tax exemption per person', t: 'money' },
+    ]},
+  ];
+
+  // 2026 federal brackets. Update each year in the source if the IRS changes them.
+  const BRACKETS = {
+    single: [[12400, .10], [50400, .12], [105700, .22], [201775, .24], [256225, .32], [640600, .35], [Infinity, .37]],
+    mfj:    [[24800, .10], [100800, .12], [211400, .22], [403550, .24], [512450, .32], [768700, .35], [Infinity, .37]],
+    hoh:    [[17700, .10], [67450, .12], [105700, .22], [201775, .24], [256225, .32], [640600, .35], [Infinity, .37]],
+  };
+
+  const ASSUMPTION_DEFAULTS = {
+    taxYear: '2026', growth: 6, retireAge: 65, efMonths: 6, lifeMult: 10, disTarget: 60, concMax: 10,
+    umbrellaAt: 500000, k401Limit: 24500, k401Catchup: 8000, k401Total: 72000, iraLimit: 7500, hsaSingle: 4400, hsaFamily: 8750,
+    esppMax: 25000, stdSingle: 16100, stdMFJ: 32200, stdHOH: 24150, rothSingle: 153000, rothMFJ: 242000,
+    ssWage: 184500, estateExempt: 15000000,
+  };
+
+  const BLANK = Object.assign({
+    firstName: '', partnerName: '', age: 35, profession: '', employer: '', filingStatus: 'single', kids: 0, stateRate: 5,
+    baseSalary: 0, bonus: 0, partnerIncome: 0, otherIncome: 0, monthlyExpenses: 0,
+    rsuUnvested: 0, rsuYears: 4, rsuRefresh: 0, stockVested: 0, stockBasis: 0, rsuPlan: false,
+    esppEnrolled: false, esppPct: 0, esppDiscount: 15, esppLookback: true, esppShares: 0,
+    optType: 'none', optCount: 0, optVested: 0, optStrike: 0, sharePrice: 0,
+    cash: 0, taxable: 0, pretax: 0, roth: 0, hsa: 0, college: 0, home: 0, otherAssets: 0,
+    k401Pct: 0, matchPct: 0, hsaEligible: false, hsaAnnual: 0, rothIra: 0, taxableMonthly: 0, megaBackdoor: false,
+    mortgage: 0, mortgageRate: 0, studentLoans: 0, studentRate: 0, otherDebt: 0, otherDebtRate: 0,
+    lifeGroupX: 0, lifeOwn: 0, disGroupPct: 0, disGroupCap: 10000, disOwn: 0, disOwnOcc: false, umbrella: 0,
+    hasWill: false, hasTrust: false, hasPOA: false, hasDirective: false, benesReviewed: false, guardian: false,
+    rsuWithhold: 22, estPayments: false, charitable: 0, tlh: false, plannedSale: false, lastRefund: 'unknown',
+  }, ASSUMPTION_DEFAULTS);
+
+  // Example client. Plainly a sample: the numbers are invented to show what the tool does.
+  const SAMPLE = Object.assign({}, BLANK, {
+    firstName: 'Jordan', partnerName: 'Sam', age: 38, profession: 'Clinical pharmacist', employer: 'Public biotech company',
+    filingStatus: 'mfj', kids: 2, stateRate: 5,
+    baseSalary: 168000, bonus: 20000, partnerIncome: 92000, otherIncome: 0, monthlyExpenses: 13800,
+    rsuUnvested: 210000, rsuYears: 4, rsuRefresh: 40000, stockVested: 95000, stockBasis: 60000, rsuPlan: false,
+    esppEnrolled: false, esppPct: 0, esppDiscount: 15, esppLookback: true, esppShares: 0,
+    optType: 'none', optCount: 0, optVested: 0, optStrike: 0, sharePrice: 48,
+    cash: 28000, taxable: 45000, pretax: 215000, roth: 30000, hsa: 9000, college: 12000, home: 650000, otherAssets: 0,
+    k401Pct: 6, matchPct: 4, hsaEligible: true, hsaAnnual: 2000, rothIra: 0, taxableMonthly: 500, megaBackdoor: true,
+    mortgage: 470000, mortgageRate: 6.1, studentLoans: 85000, studentRate: 6.8, otherDebt: 0, otherDebtRate: 0,
+    lifeGroupX: 2, lifeOwn: 500000, disGroupPct: 60, disGroupCap: 10000, disOwn: 0, disOwnOcc: false, umbrella: 0,
+    hasWill: true, hasTrust: false, hasPOA: false, hasDirective: false, benesReviewed: false, guardian: false,
+    rsuWithhold: 22, estPayments: false, charitable: 4000, tlh: false, plannedSale: false, lastRefund: 'owed',
+  });
+
+  const AREAS = [
+    { id: 'protect', name: 'Protect from the Unexpected', plain: 'If something goes wrong, does the plan hold?' },
+    { id: 'income', name: 'Optimize Income', plain: 'Is every dollar of pay, including stock, working for them?' },
+    { id: 'wealth', name: 'Wealth Protection & Growth', plain: 'Is what they have built growing safely?' },
+    { id: 'estate', name: 'Estate Planning', plain: 'If they were not here tomorrow, would things go where they want?' },
+    { id: 'tax', name: 'Reducing Taxes', plain: 'Are they paying more than they need to?' },
+  ];
+
+  /* =========================================================
+     2. STATE
+     ========================================================= */
+  const STORE_KEY = 'equity-power-plan-v1';
+  let state = load() || Object.assign({}, SAMPLE);
+
+  function load() {
+    try {
+      const raw = localStorage.getItem(STORE_KEY);
+      if (!raw) return null;
+      const obj = JSON.parse(raw);
+      return Object.assign({}, BLANK, obj);
+    } catch (e) { return null; }
+  }
+  function persist() {
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) { /* storage unavailable is fine */ }
+  }
+
+  /* =========================================================
+     3. HELPERS
+     ========================================================= */
+  const $ = (sel, el) => (el || document).querySelector(sel);
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const n = v => { const x = Number(v); return isFinite(x) ? x : 0; };
+  const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
+  const money = v => {
+    v = Math.round(n(v));
+    const sign = v < 0 ? '-' : '';
+    return sign + '$' + Math.abs(v).toLocaleString('en-US');
+  };
+  const moneyShort = v => {
+    const a = Math.abs(n(v)); const sign = v < 0 ? '-' : '';
+    if (a >= 1e6) return sign + '$' + (a / 1e6).toFixed(a >= 1e7 ? 0 : 1).replace(/\.0$/, '') + 'M';
+    if (a >= 1e3) return sign + '$' + Math.round(a / 1e3) + 'k';
+    return sign + '$' + Math.round(a);
+  };
+  const pct = (v, d) => (n(v) * 100).toFixed(d == null ? 0 : d) + '%';
+  const round100 = v => Math.round(n(v) / 100) * 100;
+  const round1000 = v => Math.round(n(v) / 1000) * 1000;
+
+  function fedTax(taxable, status) {
+    const br = BRACKETS[status] || BRACKETS.single;
+    let tax = 0, prev = 0, marginal = br[0][1];
+    for (const [top, rate] of br) {
+      if (taxable > prev) { tax += (Math.min(taxable, top) - prev) * rate; marginal = rate; }
+      prev = top;
+      if (taxable <= top) break;
+    }
+    return { tax, marginal };
+  }
+  function fv(present, annual, rate, years) {
+    let v = present;
+    for (let i = 0; i < years; i++) v = v * (1 + rate) + annual;
+    return v;
+  }
+
+  /* =========================================================
+     4. THE MODEL - turns inputs into facts and checks
+     ========================================================= */
+  function calc(s) {
+    const A = {};
+    for (const k in ASSUMPTION_DEFAULTS) A[k] = k === 'taxYear' ? s[k] : n(s[k]);
+    const status = s.filingStatus;
+    const mfj = status === 'mfj';
+    const hasPartner = !!(s.partnerName && s.partnerName.trim());
+    const kids = n(s.kids);
+    const dependents = hasPartner || kids > 0;
+    const age = n(s.age);
+
+    // Equity pieces
+    const rsuYears = Math.max(1, n(s.rsuYears));
+    const rsuAnnual = n(s.rsuUnvested) / rsuYears;
+    const refresh = n(s.rsuRefresh);
+    const vest = [1, 2, 3, 4].map(i => (i <= rsuYears ? rsuAnnual : 0) + refresh * Math.min(i, 4) / 4);
+    const vest1 = vest[0];
+
+    const disc = clamp(n(s.esppDiscount), 0, 50) / 100;
+    const esppEnrolled = !!s.esppEnrolled;
+    const esppMaxContrib = A.esppMax * (1 - disc);
+    const esppContrib = esppEnrolled ? Math.min(n(s.baseSalary) * n(s.esppPct) / 100, esppMaxContrib) : 0;
+    const esppBenefit = disc > 0 && disc < 1 ? esppContrib * disc / (1 - disc) : 0;
+    const esppPotentialContrib = Math.min(n(s.baseSalary) * 0.15, esppMaxContrib);
+    const esppPotential = disc > 0 && disc < 1 ? esppPotentialContrib * disc / (1 - disc) : 0;
+
+    const hasOptions = s.optType !== 'none' && n(s.optCount) > 0;
+    const itm = hasOptions ? Math.max(0, n(s.sharePrice) - n(s.optStrike)) : 0;
+    const optVestedValue = itm * Math.min(n(s.optVested), n(s.optCount));
+    const optUnvestedValue = itm * Math.max(0, n(s.optCount) - n(s.optVested));
+
+    const employerOwned = n(s.stockVested) + n(s.esppShares) + optVestedValue;
+    const employerUnvested = n(s.rsuUnvested) + optUnvestedValue;
+    const stockGain = Math.max(0, n(s.stockVested) - n(s.stockBasis));
+
+    // Pay
+    const base = n(s.baseSalary), bonus = n(s.bonus);
+    const cashComp = base + bonus;
+    const equityComp = vest1 + esppBenefit;
+    const compTotal = cashComp + equityComp;
+    const household = compTotal + n(s.partnerIncome) + n(s.otherIncome);
+    const equityShare = compTotal > 0 ? equityComp / compTotal : 0;
+
+    // Savings into plans
+    const k401Limit = A.k401Limit + (age >= 50 ? A.k401Catchup : 0);
+    const k401 = Math.min(base * n(s.k401Pct) / 100, k401Limit);
+    const k401Room = Math.max(0, k401Limit - k401);
+    const match = base * Math.min(n(s.k401Pct), n(s.matchPct)) / 100;
+    const missedMatch = base * Math.max(0, n(s.matchPct) - n(s.k401Pct)) / 100;
+    const hsaLimit = (mfj || kids > 0) ? A.hsaFamily : A.hsaSingle;
+    const hsaEligible = !!s.hsaEligible;
+    const hsaContrib = hsaEligible ? Math.min(n(s.hsaAnnual), hsaLimit) : 0;
+    const hsaRoom = hsaEligible ? Math.max(0, hsaLimit - hsaContrib) : 0;
+    const rothIra = n(s.rothIra);
+    const taxableInvest = n(s.taxableMonthly) * 12;
+    const savingsEmployee = k401 + hsaContrib + rothIra + taxableInvest + esppContrib;
+    const savingsTotal = savingsEmployee + match;
+    const savingsRate = household > 0 ? savingsTotal / household : 0;
+
+    // Taxes (rough, on purpose)
+    const stdDed = mfj ? A.stdMFJ : status === 'hoh' ? A.stdHOH : A.stdSingle;
+    const taxable = Math.max(0, household - k401 - hsaContrib - stdDed);
+    const { tax: fed, marginal } = fedTax(taxable, status);
+    const wages = cashComp + vest1 + n(s.partnerIncome);
+    const fica = 0.062 * Math.min(wages, A.ssWage * (hasPartner ? 2 : 1)) + 0.0145 * wages + 0.009 * Math.max(0, wages - (mfj ? 250000 : 200000));
+    const stateTax = household * n(s.stateRate) / 100;
+    const totalTax = fed + fica + stateTax;
+    const effective = household > 0 ? totalTax / household : 0;
+    const expenses = n(s.monthlyExpenses) * 12;
+    const cashflow = household - totalTax - expenses - savingsEmployee;
+    const withholdRate = n(s.rsuWithhold) / 100;
+    const rsuGapRate = Math.max(0, marginal - withholdRate);
+    const rsuWithholdGap = vest1 * rsuGapRate;
+    const rothPhase = mfj ? A.rothMFJ : A.rothSingle;
+    const overRoth = household > rothPhase;
+
+    // Balance sheet
+    const cash = n(s.cash);
+    const investable = cash + n(s.taxable) + n(s.pretax) + n(s.roth) + n(s.hsa) + employerOwned;
+    const assets = investable + n(s.college) + n(s.home) + n(s.otherAssets);
+    const debts = n(s.mortgage) + n(s.studentLoans) + n(s.otherDebt);
+    const netWorth = assets - debts;
+    const concentration = investable > 0 ? employerOwned / investable : 0;
+    const concExcess = Math.max(0, employerOwned - investable * A.concMax / 100);
+    const efMonths = n(s.monthlyExpenses) > 0 ? cash / n(s.monthlyExpenses) : 0;
+    const efTarget = n(s.monthlyExpenses) * A.efMonths;
+    const efShort = Math.max(0, efTarget - cash);
+    const rothShare = (n(s.pretax) + n(s.roth) + n(s.taxable)) > 0 ? n(s.roth) / (n(s.pretax) + n(s.roth) + n(s.taxable)) : 0;
+
+    // Protection
+    const lifeNeed = A.lifeMult * compTotal + debts;
+    const lifeCoverage = n(s.lifeGroupX) * base + n(s.lifeOwn);
+    const lifeGap = Math.max(0, lifeNeed - lifeCoverage - (cash + n(s.taxable) + employerOwned));
+    const disGroupMo = Math.min(base * n(s.disGroupPct) / 100 / 12, n(s.disGroupCap) || Infinity);
+    const disTotalMo = disGroupMo + n(s.disOwn);
+    const disTargetMo = A.disTarget / 100 * compTotal / 12;
+    const disGapMo = Math.max(0, disTargetMo - disTotalMo);
+    const disUninsuredPay = bonus + vest1 + esppBenefit; // pay the group plan ignores
+
+    // Projection
+    const years = clamp(A.retireAge - age, 5, 35);
+    const g = A.growth / 100;
+    const extraAnnual = missedMatch + (esppEnrolled ? 0 : esppPotential) + (k401Room * marginal) + (hsaRoom * (marginal + 0.0765)) + Math.max(0, cashflow) * 0.5;
+    const pathNow = [], pathCould = [];
+    for (let y = 0; y <= years; y++) {
+      pathNow.push(fv(investable, savingsTotal, g, y));
+      pathCould.push(fv(investable, savingsTotal + extraAnnual, g, y));
+    }
+    const projNow = pathNow[years], projCould = pathCould[years];
+
+    // Estate
+    const docs = [
+      ['Will', !!s.hasWill], ['Financial power of attorney', !!s.hasPOA], ['Healthcare directive', !!s.hasDirective],
+      ['Beneficiaries reviewed', !!s.benesReviewed],
+    ];
+    if (kids > 0) docs.push(['Guardian named for kids', !!s.guardian]);
+    const docsDone = docs.filter(d => d[1]).length;
+    const trustWorth = kids > 0 || netWorth > 1000000 || n(s.home) > 0;
+    const estateExposure = netWorth + lifeCoverage;
+
+    const m = {
+      A, status, mfj, hasPartner, kids, dependents, age, years,
+      rsuAnnual, vest, vest1, refresh, esppEnrolled, esppContrib, esppBenefit, esppPotential, disc, hasOptions, itm, optVestedValue, optUnvestedValue,
+      employerOwned, employerUnvested, stockGain, base, bonus, cashComp, equityComp, compTotal, household, equityShare,
+      k401, k401Limit, k401Room, match, missedMatch, hsaLimit, hsaEligible, hsaContrib, hsaRoom, rothIra, taxableInvest, savingsEmployee, savingsTotal, savingsRate,
+      stdDed, taxable, fed, marginal, fica, stateTax, totalTax, effective, expenses, cashflow, withholdRate, rsuGapRate, rsuWithholdGap, rothPhase, overRoth,
+      cash, investable, assets, debts, netWorth, concentration, concExcess, efMonths, efTarget, efShort, rothShare,
+      lifeNeed, lifeCoverage, lifeGap, disGroupMo, disTotalMo, disTargetMo, disGapMo, disUninsuredPay,
+      extraAnnual, pathNow, pathCould, projNow, projCould, docs, docsDone, trustWorth, estateExposure,
+    };
+    m.checks = buildChecks(s, m);
+    m.areas = AREAS.map(a => {
+      const list = m.checks.filter(c => c.area === a.id);
+      const annual = list.reduce((t, c) => t + (c.status !== 'good' && c.kind === 'yr' ? n(c.value) : 0), 0);
+      const once = list.reduce((t, c) => t + (c.status !== 'good' && c.kind === 'once' ? n(c.value) : 0), 0);
+      return Object.assign({}, a, {
+        checks: list,
+        good: list.filter(c => c.status === 'good'),
+        warn: list.filter(c => c.status === 'warn'),
+        gap: list.filter(c => c.status === 'gap'),
+        annual, once,
+      });
+    });
+    return m;
+  }
+
+  /* Each check: status good | warn | gap, a client-safe title and reason, an optional value,
+     and a private advisor playbook line that never appears in the deck. */
+  function buildChecks(s, m) {
+    const C = [];
+    const add = (area, status, title, why, opts) => C.push(Object.assign({ area, status, title, why, value: 0, kind: 'yr', play: '' }, opts || {}));
+    const A = m.A;
+    const name = (s.firstName || 'They').trim();
+
+    /* ---- Protect from the Unexpected ---- */
+    if (m.expenses > 0) {
+      const st = m.efMonths >= A.efMonths ? 'good' : m.efMonths >= 3 ? 'warn' : 'gap';
+      add('protect', st, 'Emergency fund',
+        st === 'good' ? `About ${m.efMonths.toFixed(1)} months of spending set aside.`
+          : `About ${m.efMonths.toFixed(1)} months of spending in cash. With pay that arrives in lumps, a bigger cushion matters more.`,
+        { value: m.efShort, kind: 'once', play: `Target ${A.efMonths} months = ${money(m.efTarget)}. Short by ${money(m.efShort)}. Consider funding from the next RSU vest rather than payroll.` });
+    }
+    if (m.dependents) {
+      const st = m.lifeGap <= 0 ? 'good' : m.lifeGap < m.lifeNeed * 0.25 ? 'warn' : 'gap';
+      add('protect', st, 'Life insurance',
+        st === 'good' ? `Coverage of ${money(m.lifeCoverage)} looks in line with what the family would need.`
+          : `Coverage of ${money(m.lifeCoverage)} is below what the family would likely need. Group coverage also ends when the job does.`,
+        { value: m.lifeGap, kind: 'once', play: `Need ≈ ${A.lifeMult}× total comp (${money(m.compTotal)}) + debts (${money(m.debts)}) = ${money(m.lifeNeed)}, less liquid assets. Gap ≈ ${money(m.lifeGap)}. Group life is ${s.lifeGroupX}× base only. Quote 20- or 30-year term for the gap.` });
+    }
+    if (m.compTotal > 0) {
+      const st = m.disGapMo <= m.disTargetMo * 0.05 ? 'good' : m.disGapMo < m.disTargetMo * 0.35 ? 'warn' : 'gap';
+      add('protect', st, 'Income if they could not work',
+        st === 'good' ? `Disability coverage would replace about ${money(round100(m.disTotalMo))} a month, close to the target.`
+          : `Disability coverage would replace about ${money(round100(m.disTotalMo))} a month. Group plans usually cover base salary only, so ${money(round1000(m.disUninsuredPay))} of yearly pay is not insured.`,
+        { value: m.disGapMo * 12, kind: 'once', play: `Group: ${s.disGroupPct}% of base capped at ${money(s.disGroupCap)}/mo = ${money(m.disGroupMo)}/mo. Own: ${money(s.disOwn)}/mo. Target ${A.disTarget}% of total comp = ${money(m.disTargetMo)}/mo. Gap ${money(m.disGapMo)}/mo. ${s.disOwnOcc ? 'Own-occ in place.' : 'No own-occupation definition: a big deal for clinicians.'} Quote individual own-occ policy for the gap; group benefits are usually taxable if employer-paid.` });
+      if (!s.disOwnOcc && (n(s.disGroupPct) > 0 || n(s.disOwn) > 0)) {
+        add('protect', 'warn', 'How disability is defined',
+          `The current policy may not pay if ${name} could still work in some other job. For a clinician, that definition matters.`,
+          { value: 0, play: 'Check the group plan: "any occupation" after 24 months is common. Individual own-occ policy closes this.' });
+      }
+    }
+    if (m.netWorth > A.umbrellaAt) {
+      const st = n(s.umbrella) >= Math.min(m.netWorth, 1000000) ? 'good' : n(s.umbrella) > 0 ? 'warn' : 'gap';
+      add('protect', st, 'Liability protection',
+        st === 'good' ? `Umbrella coverage of ${money(s.umbrella)} sits above what they have built.`
+          : `Net worth of about ${moneyShort(m.netWorth)} with ${n(s.umbrella) > 0 ? 'only ' + money(s.umbrella) + ' of' : 'no'} umbrella coverage. One lawsuit could reach savings.`,
+        { value: 0, play: `Quote $${Math.max(1, Math.ceil(m.netWorth / 1e6))}M umbrella; typically a few hundred dollars a year.` });
+    }
+    if (m.investable > 0 && (m.employerOwned > 0 || m.employerUnvested > 0)) {
+      const c = m.concentration;
+      const st = c <= A.concMax / 100 ? 'good' : c <= A.concMax / 50 ? 'warn' : 'gap';
+      add('protect', st, 'Too much riding on one company',
+        st === 'good' ? `Company stock is ${pct(c)} of investable assets, a comfortable level.`
+          : `Company stock is ${pct(c)} of investable assets, with another ${moneyShort(m.employerUnvested)} still unvested. Paycheck, health insurance, and savings all depend on the same employer.`,
+        { value: m.concExcess, kind: 'once', play: `Owned employer stock ${money(m.employerOwned)} / investable ${money(m.investable)}. Excess above ${A.concMax}% ≈ ${money(m.concExcess)}. Embedded gain ${money(m.stockGain)}. Build a sell-down schedule tied to vest dates; sell-at-vest going forward (no gain at vest).` });
+    }
+
+    /* ---- Optimize Income ---- */
+    if (m.vest1 > 0 || m.esppEnrolled) {
+      add('income', 'good', 'Equity is part of the pay picture',
+        `${pct(m.equityShare)} of total pay comes from stock rather than salary. That is real money, and it is being counted here.`,
+        { value: 0, play: `Total comp ${money(m.compTotal)}: base ${money(m.base)}, bonus ${money(m.bonus)}, RSU vest ${money(m.vest1)}, ESPP benefit ${money(m.esppBenefit)}.` });
+    }
+    if (m.disc > 0 && m.base > 0) {
+      if (!m.esppEnrolled) {
+        add('income', 'gap', 'Not using the stock purchase plan',
+          `The employer offers a ${pct(m.disc)} discount on shares. Not enrolled, so about ${money(round100(m.esppPotential))} a year of that benefit is going unused.`,
+          { value: m.esppPotential, kind: 'yr', play: `Max contribution ≈ ${money(m.esppPotential / (m.disc / (1 - m.disc)))} (lesser of 15% of base and $${A.esppMax.toLocaleString()} ÷ (1 - discount)). Sell at purchase = locked discount, near-zero risk${s.esppLookback ? '; lookback makes it better in a rising market' : ''}. Cash flow: contributions come out of paycheck for 6 months before the first purchase.` });
+      } else if (n(s.esppPct) < 15) {
+        add('income', 'warn', 'Stock purchase plan not maxed',
+          `Contributing ${s.esppPct}% of salary; the plan may allow up to 15%. Roughly ${money(round100(Math.max(0, m.esppPotential - m.esppBenefit)))} more a year is available.`,
+          { value: Math.max(0, m.esppPotential - m.esppBenefit), kind: 'yr', play: 'Confirm plan max. Raise contribution if cash flow allows; sell at purchase to fund it.' });
+      } else {
+        add('income', 'good', 'Stock purchase plan in use', `Capturing about ${money(round100(m.esppBenefit))} a year from the ${pct(m.disc)} discount.`, { play: `ESPP shares held ${money(s.esppShares)}; check holding period intent.` });
+      }
+    }
+    if (m.base > 0 && n(s.matchPct) > 0) {
+      if (m.missedMatch > 0) {
+        add('income', 'gap', 'Leaving employer match behind',
+          `Contributing ${s.k401Pct}% to the 401(k); the employer matches up to ${s.matchPct}%. About ${money(round100(m.missedMatch))} a year of free money is being missed.`,
+          { value: m.missedMatch, kind: 'yr', play: `Raise deferral to at least ${s.matchPct}%. Check true-up provision.` });
+      } else {
+        add('income', 'good', 'Full employer match captured', `Getting the full ${s.matchPct}% match, about ${money(round100(m.match))} a year.`, {});
+      }
+    }
+    if (m.household > 0) {
+      const st = m.savingsRate >= 0.2 ? 'good' : m.savingsRate >= 0.1 ? 'warn' : 'gap';
+      add('income', st, 'Savings rate',
+        st === 'good' ? `Saving about ${pct(m.savingsRate)} of household income, including employer match. Strong.`
+          : `Saving about ${pct(m.savingsRate)} of household income, including employer match. For a high earner, 20% or more is the usual target.`,
+        { value: st === 'good' ? 0 : Math.max(0, 0.2 * m.household - m.savingsTotal), kind: 'info', play: `Savings ${money(m.savingsTotal)} / income ${money(m.household)}. Includes 401(k) ${money(m.k401)}, match ${money(m.match)}, HSA ${money(m.hsaContrib)}, Roth IRA ${money(m.rothIra)}, taxable ${money(m.taxableInvest)}, ESPP ${money(m.esppContrib)}.` });
+      const cfShare = m.cashflow / m.household;
+      if (cfShare > 0.08) {
+        add('income', 'warn', 'Money without a job',
+          `After taxes, spending, and savings, roughly ${money(round1000(m.cashflow))} a year has no assigned purpose. It tends to drift into checking accounts or lifestyle.`,
+          { value: m.cashflow, kind: 'info', play: `Estimated unassigned cash flow ${money(m.cashflow)}. Automate: match, ESPP, HSA, 401(k) room, then taxable. Half is assumed captured in the "could be" projection.` });
+      } else if (m.cashflow < 0) {
+        add('income', 'gap', 'Spending runs ahead of take-home',
+          `Estimated spending plus savings is about ${money(round1000(-m.cashflow))} a year more than after-tax income. Stock vests may be filling the gap.`,
+          { value: 0, play: `Cash flow ≈ ${money(m.cashflow)}. Confirm expenses; check whether RSU sales are funding lifestyle.` });
+      }
+    }
+    if (m.rsuAnnual > 0 || m.refresh > 0) {
+      if (!s.rsuPlan) {
+        add('income', 'warn', 'No plan for what happens when shares vest',
+          `About ${money(round1000(m.vest1))} of shares vest in the next year. Without a written rule, most people simply hold and hope.`,
+          { value: 0, play: 'Draft a vest-date policy: % to sell at vest, where proceeds go (EF, tax reserve, diversified portfolio), what stays. Consider 10b5-1 if insider.' });
+      } else {
+        add('income', 'good', 'Has a plan for vesting shares', `There is a written rule for what happens to shares as they vest.`, {});
+      }
+    }
+
+    /* ---- Wealth Protection & Growth ---- */
+    if (m.investable > 0) {
+      add('wealth', 'good', 'Where they stand',
+        `Net worth of about ${moneyShort(m.netWorth)}, with ${moneyShort(m.investable)} in investable assets. Real progress for age ${m.age}.`,
+        { play: `Assets ${money(m.assets)} less debts ${money(m.debts)}. Investable includes owned employer stock ${money(m.employerOwned)}.` });
+      const st = m.rothShare >= 0.15 ? 'good' : m.rothShare >= 0.05 ? 'warn' : 'gap';
+      if (n(s.pretax) + n(s.roth) + n(s.taxable) > 50000) {
+        add('wealth', st, 'Tax-free bucket',
+          st === 'good' ? `About ${pct(m.rothShare)} of long-term savings is in Roth (tax-free) accounts. Good balance for later.`
+            : `Only ${pct(m.rothShare)} of long-term savings is in Roth (tax-free) accounts. Most of the future withdrawals will be taxed.`,
+          { value: 0, play: `Pre-tax ${money(s.pretax)}, Roth ${money(s.roth)}, taxable ${money(s.taxable)}. Paths: Roth 401(k) split, backdoor Roth${s.megaBackdoor ? ', mega-backdoor (plan allows after-tax)' : ''}, conversions in low-income years.` });
+      }
+      const highRate = [[n(s.studentRate), 'student loans', n(s.studentLoans)], [n(s.otherDebtRate), 'other debt', n(s.otherDebt)], [n(s.mortgageRate), 'the mortgage', n(s.mortgage)]].filter(d => d[2] > 0 && d[0] >= 7);
+      if (highRate.length) {
+        add('wealth', 'warn', 'Expensive debt',
+          `${highRate.map(d => `${d[0]}% on ${d[1]}`).join(' and ')}. Paying that down is a guaranteed return that competes with investing.`,
+          { value: 0, play: highRate.map(d => `${d[1]}: ${money(d[2])} at ${d[0]}%`).join('; ') + '. Compare to after-tax expected return; consider using a vest to retire the highest rate.' });
+      } else if (m.debts > 0) {
+        add('wealth', 'good', 'Debt is reasonably priced', `No debt above 7%. Paying on schedule is fine while savings do the heavy lifting.`, {});
+      }
+      if (m.cash > n(s.monthlyExpenses) * 12 && n(s.monthlyExpenses) > 0) {
+        add('wealth', 'warn', 'Cash sitting idle',
+          `Cash covers more than a year of spending. Beyond the emergency fund, that money is losing ground to inflation.`,
+          { value: (m.cash - m.efTarget) * 0.04, kind: 'yr', play: `Cash ${money(m.cash)} vs EF target ${money(m.efTarget)}. Excess ≈ ${money(m.cash - m.efTarget)}. Possibly a tax reserve for vests; otherwise invest.` });
+      }
+      add('wealth', m.extraAnnual > 0 ? 'warn' : 'good', 'The gap between the two paths',
+        m.extraAnnual > 0
+          ? `On the current path, investable assets could reach about ${moneyShort(m.projNow)} by age ${A.retireAge}. Capturing what this plan finds could add roughly ${moneyShort(m.projCould - m.projNow)}.`
+          : `On the current path, investable assets could reach about ${moneyShort(m.projNow)} by age ${A.retireAge}.`,
+        { value: 0, play: `${m.years} years at ${A.growth}%. Current savings ${money(m.savingsTotal)}/yr. "Could be" adds ${money(m.extraAnnual)}/yr: missed match + ESPP benefit + tax savings on unused 401(k)/HSA room + half of unassigned cash flow. Same return on both paths; the difference is behavior, not market bets.` });
+    }
+
+    /* ---- Estate Planning ---- */
+    for (const [label, ok] of m.docs) {
+      add('estate', ok ? 'good' : (label === 'Beneficiaries reviewed' ? 'warn' : 'gap'), label,
+        ok ? `${label} is in place.` : ({
+          'Will': `No will. State law, not ${name}, would decide who gets what${m.kids > 0 ? ' and who raises the kids' : ''}.`,
+          'Financial power of attorney': `No one is legally able to manage money or sign for ${name} if they are alive but unable to act.`,
+          'Healthcare directive': `No written instructions for medical decisions. For someone who works in healthcare, this one usually lands.`,
+          'Beneficiaries reviewed': `Beneficiary forms on the 401(k), life insurance, and stock plan account override the will and have not been checked recently.`,
+          'Guardian named for kids': `No named guardian for the children.`,
+        }[label] || `${label} is missing.`),
+        { value: 0, play: ok ? '' : `Refer to estate attorney; many employer benefits portals hold their own beneficiary designation for the equity account.` });
+    }
+    if (m.trustWorth) {
+      add('estate', s.hasTrust ? 'good' : 'warn', 'Living trust',
+        s.hasTrust ? 'A living trust is in place, so assets can pass privately without court.' : `No living trust. With ${m.kids > 0 ? 'children and ' : ''}a home in the picture, a trust could keep things out of probate court.`,
+        { value: 0, play: 'Revocable living trust; retitle home and taxable brokerage. Not for retirement accounts.' });
+    }
+    if (m.estateExposure > A.estateExempt * 0.5) {
+      add('estate', 'warn', 'Estate size',
+        `Net worth plus life insurance is approaching a level where estate tax planning starts to matter.`,
+        { value: 0, play: `Exposure ${money(m.estateExposure)} vs exemption ${money(A.estateExempt)} per person. ILIT for insurance if it grows.` });
+    }
+
+    /* ---- Reducing Taxes ---- */
+    if (m.household > 0) {
+      add('tax', 'good', 'Tax picture',
+        `Estimated federal bracket of ${pct(m.marginal)}, with total taxes around ${pct(m.effective)} of income. Every planning move below is measured against that ${pct(m.marginal)} number.`,
+        { play: `Taxable ≈ ${money(m.taxable)} after 401(k), HSA, standard deduction ${money(m.stdDed)}. Fed ${money(m.fed)}, FICA ${money(m.fica)}, state ${money(m.stateTax)}.` });
+    }
+    if (m.vest1 > 0) {
+      const st = m.rsuWithholdGap < 1000 ? 'good' : m.rsuWithholdGap < 5000 ? 'warn' : 'gap';
+      add('tax', st, 'Tax surprise on stock vests',
+        st === 'good' ? `Withholding on vesting shares roughly matches the bracket, so April should not bring a surprise from stock.`
+          : `Shares are taxed at ${pct(m.withholdRate)} when they vest, but the bracket is ${pct(m.marginal)}. That leaves about ${money(round100(m.rsuWithholdGap))} a year owed later${s.lastRefund === 'owed' || s.lastRefund === 'owedBig' ? ', which matches the bill they saw last spring' : ''}.`,
+        { value: m.rsuWithholdGap, kind: 'info', play: `Vest ${money(m.vest1)} × (${pct(m.marginal)} − ${pct(m.withholdRate)}) = ${money(m.rsuWithholdGap)}. Fixes: extra W-4 withholding, quarterly estimates${s.estPayments ? ' (already paying)' : ''}, or sell-at-vest and reserve. Supplemental rate jumps to 37% above $1M.` });
+    }
+    if (m.base > 0 && m.k401Room > 0) {
+      add('tax', 'warn', 'Unused pre-tax room',
+        `There is ${money(m.k401Room)} of unused room in the 401(k) this year. Filling it could reduce this year's tax bill by roughly ${money(round100(m.k401Room * m.marginal))}.`,
+        { value: m.k401Room * m.marginal, kind: 'yr', play: `Deferral ${money(m.k401)} of ${money(m.k401Limit)}. Pre-tax vs Roth 401(k) call depends on bracket now (${pct(m.marginal)}) vs later.` });
+    } else if (m.base > 0) {
+      add('tax', 'good', '401(k) maxed', `The 401(k) is fully funded for the year.`, {});
+    }
+    if (m.hsaEligible) {
+      if (m.hsaRoom > 0) {
+        add('tax', 'warn', 'HSA not fully used',
+          `${money(m.hsaRoom)} of HSA room is unused. It is the only account that skips tax going in, growing, and coming out for medical costs.`,
+          { value: m.hsaRoom * (m.marginal + 0.0765), kind: 'yr', play: `Contrib ${money(m.hsaContrib)} of ${money(m.hsaLimit)}. Payroll contributions also skip FICA. Invest the balance; pay medical out of pocket and keep receipts.` });
+      } else {
+        add('tax', 'good', 'HSA fully funded', `The HSA is maxed for the year, the most tax-friendly account there is.`, {});
+      }
+    }
+    if (m.overRoth && m.rothIra === 0) {
+      add('tax', 'warn', 'Roth savings look closed off',
+        `Income is above the Roth IRA limit, and nothing is going into a Roth this year. There may still be a route in.`,
+        { value: 0, play: `Backdoor Roth (${money(A.iraLimit)} each${m.hasPartner ? ', spouse too' : ''}); confirm no pre-tax IRA balances (pro-rata).${s.megaBackdoor ? ' Plan allows after-tax: mega-backdoor up to $' + A.k401Total.toLocaleString() + ' total limit.' : ''}` });
+    } else if (!m.overRoth && m.rothIra < A.iraLimit) {
+      add('tax', 'warn', 'Roth IRA room',
+        `Income allows a Roth IRA and ${money(A.iraLimit - m.rothIra)} of this year's room is unused.`,
+        { value: 0, play: `Direct Roth IRA contribution; spouse IRA if married.` });
+    }
+    if (s.megaBackdoor && m.k401Room === 0) {
+      add('tax', 'warn', 'Plan has a hidden Roth door',
+        `The 401(k) allows after-tax contributions, which can open up far more tax-free savings than most people know exists.`,
+        { value: 0, play: `Mega-backdoor Roth: after-tax up to total limit ${money(A.k401Total)} less deferrals and match; in-plan Roth conversion or in-service rollover.` });
+    }
+    if (n(s.charitable) > 0 && m.stockGain > 0) {
+      add('tax', 'warn', 'Giving with cash instead of stock',
+        `Giving about ${money(s.charitable)} a year in cash while holding company shares with built-in gains. The gift could do double duty.`,
+        { value: Math.min(n(s.charitable), m.stockGain) * 0.15, kind: 'yr', play: `Gift appreciated shares (held >1 yr) or fund a DAF in a high-vest year; bunch to beat the standard deduction ${money(m.stdDed)}.` });
+    }
+    if (m.hasOptions && s.optType === 'ISO' && m.optVestedValue > 0) {
+      add('tax', 'warn', 'Incentive stock options need a timing plan',
+        `Exercising these options can trigger a separate tax calculation. The size of the exercise and the timing change the bill.`,
+        { value: 0, play: `ISO spread at exercise ${money(m.optVestedValue)} is an AMT preference item. Model AMT crossover; consider exercising up to the AMT breakeven each year; qualifying disposition needs 2 yrs from grant / 1 yr from exercise.` });
+    }
+    if (m.hasOptions && s.optType === 'NSO' && m.optVestedValue > 0) {
+      add('tax', 'warn', 'Non-qualified options',
+        `Vested options are worth about ${money(m.optVestedValue)} on paper today. When and how they are exercised decides how much is taxed as salary.`,
+        { value: 0, play: `NSO spread is ordinary income at exercise (22% supplemental withholding again). Coordinate with low-income years or the vest schedule.` });
+    }
+    if (s.plannedSale && (m.stockGain > 0 || n(s.esppShares) > 0)) {
+      add('tax', 'warn', 'A stock sale is coming',
+        `Selling company shares in the next 12 months. How long each lot has been held changes the tax rate on the same dollars.`,
+        { value: 0, play: `Lot-level review: long-term vs short-term; ESPP qualifying disposition (2 yrs from offering, 1 yr from purchase) turns part of the discount into capital gain.` });
+    }
+    if (n(s.taxable) > 50000 && !s.tlh) {
+      add('tax', 'warn', 'Losses not being harvested',
+        `A ${moneyShort(s.taxable)} brokerage account with no habit of using dips to lower taxes.`,
+        { value: 0, play: `Tax-loss harvesting; watch wash sales against ESPP purchases and RSU vests of the same ticker.` });
+    }
+    if (!s.estPayments && m.rsuWithholdGap >= 5000) {
+      add('tax', 'gap', 'No estimated payments',
+        `A known shortfall each year with no estimated payments means penalties on top of the tax.`,
+        { value: 0, play: `Safe harbor: 110% of prior-year tax (AGI > $150k). Set up quarterly estimates or bump W-4.` });
+    }
+    return C;
+  }
+
+  /* =========================================================
+     5. FORM
+     ========================================================= */
+  function buildForm() {
+    const form = $('#form');
+    form.innerHTML = SCHEMA.map(sec => `
+      <details class="group" id="sec-${sec.id}" ${sec.open === false ? '' : 'open'}>
+        <summary><h2>${esc(sec.title)}</h2>${sec.sub ? `<span class="sub">${esc(sec.sub)}</span>` : ''}</summary>
+        <div class="fields">${sec.fields.map(fieldHtml).join('')}</div>
+      </details>`).join('');
+    form.addEventListener('input', onInput);
+    form.addEventListener('change', onInput);
+    form.addEventListener('click', e => {
+      const b = e.target.closest('.seg button');
+      if (!b) return;
+      e.preventDefault();
+      const k = b.parentElement.dataset.k;
+      state[k] = b.dataset.v === '1';
+      setSeg(k);
+      refresh();
+    });
+  }
+  function fieldHtml(f) {
+    const id = 'f_' + f.k;
+    const hint = f.h ? `<span class="hint">${esc(f.h)}</span>` : '';
+    let ctl;
+    if (f.t === YN) {
+      ctl = `<div class="seg" data-k="${f.k}" role="group" aria-labelledby="${id}_l">
+        <button type="button" id="${id}_y" data-v="1">Yes</button><button type="button" id="${id}_n" data-v="0">No</button></div>`;
+      return `<div class="field"><label id="${id}_l">${esc(f.l)}</label>${ctl}${hint}</div>`;
+    }
+    if (f.t === 'select') {
+      ctl = `<div class="ctl"><select id="${id}" data-k="${f.k}">${f.o.map(o => `<option value="${o[0]}">${esc(o[1])}</option>`).join('')}</select></div>`;
+    } else if (f.t === 'text') {
+      ctl = `<div class="ctl"><input id="${id}" data-k="${f.k}" type="text"></div>`;
+    } else {
+      const pre = f.t === 'money' ? '<span class="pre">$</span>' : '';
+      const post = f.t === 'pct' ? '<span class="post">%</span>' : f.t === 'x' ? '<span class="post">×</span>' : '';
+      ctl = `<div class="ctl">${pre}<input id="${id}" data-k="${f.k}" type="number" step="any" inputmode="decimal">${post}</div>`;
+    }
+    return `<div class="field"><label for="${id}">${esc(f.l)}</label>${ctl}${hint}</div>`;
+  }
+  function setSeg(k) {
+    const seg = $(`.seg[data-k="${k}"]`);
+    if (!seg) return;
+    seg.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String((b.dataset.v === '1') === !!state[k])));
+  }
+  function fillForm() {
+    for (const sec of SCHEMA) for (const f of sec.fields) {
+      if (f.t === YN) { setSeg(f.k); continue; }
+      const el = $('#f_' + f.k);
+      if (!el) continue;
+      const v = state[f.k];
+      el.value = v == null ? '' : v;
+    }
+  }
+  function onInput(e) {
+    const el = e.target;
+    const k = el.dataset && el.dataset.k;
+    if (!k) return;
+    state[k] = el.type === 'number' ? (el.value === '' ? 0 : Number(el.value)) : el.value;
+    refresh();
+  }
+
+  /* =========================================================
+     6. RENDER - snapshot sidebar
+     ========================================================= */
+  function renderSnapshot(m) {
+    $('#brandClient').textContent = state.firstName ? `${state.firstName}${state.partnerName ? ' & ' + state.partnerName : ''} · draft` : 'Draft plan builder';
+    $('#snapshot').innerHTML = [
+      ['Household income', money(m.household)],
+      ['Total comp (with equity)', money(m.compTotal)],
+      ['Equity share of pay', pct(m.equityShare)],
+      ['Vesting next 12 months', money(m.vest1)],
+      ['Net worth', money(m.netWorth)],
+      ['Company stock concentration', pct(m.concentration)],
+      ['Est. federal bracket', pct(m.marginal)],
+      ['Savings rate', pct(m.savingsRate)],
+    ].map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('');
+    $('#scoreRows').innerHTML = m.areas.map(a => `
+      <span>${esc(a.name)}</span>
+      <span class="dots" title="${a.good.length} doing well, ${a.warn.length} worth a look, ${a.gap.length} gaps">
+        ${a.checks.map(c => `<i class="dot ${c.status}"></i>`).join('') || '<i class="dot"></i>'}
+      </span>`).join('');
+  }
+
+  /* =========================================================
+     7. RENDER - the presentation deck
+     ========================================================= */
+  const chipIcon = { good: '✓', warn: '!', gap: '✕' };
+  const chipLabel = { good: 'Doing well', warn: 'Worth a look', gap: 'Potential gap' };
+  const chip = (c) => `<span class="chip ${c.status}"><i class="ic" aria-hidden="true">${chipIcon[c.status]}</i>${esc(c.title)}</span>`;
+
+  function renderDeck(m) {
+    const s = state;
+    const who = s.firstName ? `${s.firstName}${s.partnerName ? ' and ' + s.partnerName : ''}` : 'Your household';
+    const today = new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+    const total = 8;
+    let i = 0;
+    const no = () => `<span class="slide-no">${++i} / ${total}</span>`;
+    const slides = [];
+
+    // 1. Cover
+    slides.push(`<article class="slide cover">${no()}
+      <span class="eyebrow">Draft financial plan · ${esc(today)}</span>
+      <h1>${esc(who)}, here is what your numbers say.</h1>
+      <p class="lede">${s.profession ? esc(s.profession) + (s.employer ? ' at a ' + esc(s.employer.toLowerCase()) : '') + '. ' : ''}A short look at five areas, using your real numbers. Nothing here is a recommendation yet. It is a map of where you are, where you could be, and what might be missing.</p>
+      <div class="arrow-line"><b>Where you are today</b><span class="sep">→</span><b>Where you could be</b><span class="sep">→</span><b>What might be missing</b></div>
+      <div class="areas">${AREAS.map(a => `<span>${esc(a.name)}</span>`).join('')}</div>
+      <p class="meta">Figures are estimates built from what you shared and are rounded. They are for discussion, not tax or legal advice.</p>
+    </article>`);
+
+    // 2. Snapshot
+    const mix = [['Base salary', m.base, 'var(--s1)'], ['Bonus', m.bonus, 'var(--s2)'], ['Stock (RSU + ESPP)', m.equityComp, 'var(--s3)']];
+    slides.push(`<article class="slide">${no()}
+      <span class="eyebrow">Where you are today</span>
+      <h2>The snapshot</h2>
+      <p class="lede">Four numbers that shape everything else in this plan.</p>
+      <div class="tiles">
+        <div class="tile"><div class="lbl">Net worth</div><div class="val num">${moneyShort(m.netWorth)}</div><div class="sub">What you own minus what you owe</div></div>
+        <div class="tile"><div class="lbl">Total pay this year</div><div class="val num">${moneyShort(m.compTotal)}</div><div class="sub">${pct(m.equityShare)} of it comes from company stock</div></div>
+        <div class="tile"><div class="lbl">Vesting next 12 months</div><div class="val num">${moneyShort(m.vest1)}</div><div class="sub">Taxed as pay the day it vests</div></div>
+        <div class="tile"><div class="lbl">Company stock share</div><div class="val num">${pct(m.concentration)}</div><div class="sub">Of what you have invested${m.employerUnvested > 0 ? ', plus ' + moneyShort(m.employerUnvested) + ' unvested' : ''}</div></div>
+      </div>
+      <div class="figs">
+        <div class="fig">
+          <h3>How your pay is built</h3>
+          <div class="cap">Salary, bonus, and stock this year</div>
+          ${stackedBar(mix)}
+        </div>
+        <div class="fig">
+          <h3>What vests, year by year</h3>
+          <div class="cap">Value at today's share price${m.refresh > 0 ? ', including expected new grants' : ''}</div>
+          ${barList(m.vest.map((v, k) => ['Year ' + (k + 1), v]))}
+        </div>
+      </div>
+      <div class="fig" style="margin-top:22px">
+        <h3>How much rides on one company</h3>
+        <div class="cap">Company stock you own as a share of everything you have invested. The line marks ${m.A.concMax}%.</div>
+        ${meter(m.concentration, m.A.concMax / 100)}
+      </div>
+    </article>`);
+
+    // 3-7. Areas
+    for (const a of m.areas) slides.push(areaSlide(a, m, no));
+
+    // 8. Scorecard
+    const gaps = m.areas.reduce((t, a) => t + a.gap.length, 0);
+    const watch = m.areas.reduce((t, a) => t + a.warn.length, 0);
+    const annual = m.areas.reduce((t, a) => t + a.annual, 0);
+    slides.push(`<article class="slide">${no()}
+      <span class="eyebrow">Putting it together</span>
+      <h2>The Power Plan scorecard</h2>
+      <p class="lede">${gaps === 0 && watch === 0 ? 'Everything we looked at is in good shape.' : `${gaps} potential gap${gaps === 1 ? '' : 's'} and ${watch} item${watch === 1 ? '' : 's'} worth a look across the five areas.`}${annual > 0 ? ` Together, the items we can put a number on add up to roughly <b>${money(round100(annual))} a year</b>.` : ''}</p>
+      <div class="table-wrap"><table class="scorecard">
+        <thead><tr><th>Area</th><th>Doing well</th><th>Worth a look</th><th>Potential gaps</th><th class="n">Est. value / year</th><th class="n">Coverage or one-time</th></tr></thead>
+        <tbody>${m.areas.map(a => `<tr>
+          <td class="area">${esc(a.name)}</td>
+          <td>${a.good.length ? a.good.map(c => esc(c.title)).join('<br>') : '<span style="color:var(--ink-3)">—</span>'}</td>
+          <td>${a.warn.length ? a.warn.map(c => esc(c.title)).join('<br>') : '<span style="color:var(--ink-3)">—</span>'}</td>
+          <td>${a.gap.length ? a.gap.map(c => esc(c.title)).join('<br>') : '<span style="color:var(--ink-3)">—</span>'}</td>
+          <td class="n">${a.annual > 0 ? money(round100(a.annual)) : '—'}</td>
+          <td class="n">${a.once > 0 ? money(round1000(a.once)) : '—'}</td>
+        </tr>`).join('')}</tbody>
+      </table></div>
+      <div class="next">
+        <h3>What happens next</h3>
+        <p>If this feels like the right conversation, the next step is turning the "what might be missing" items into a written plan with an order of operations, so the decisions are easy to understand and easy to act on.</p>
+      </div>
+      <p class="fine">Estimates assume ${m.A.growth}% yearly growth, ${m.A.taxYear} federal tax brackets and contribution limits, and the numbers you provided. The "where you could be" figures show what capturing the listed items could add on the same growth assumption; they are illustrations, not projections of any investment. Nothing here is tax, legal, or investment advice.</p>
+    </article>`);
+
+    $('#deck').innerHTML = slides.join('');
+    wireCharts();
+  }
+
+  function areaSlide(a, m, no) {
+    const facts = areaFacts(a.id, m);
+    const could = areaCouldBe(a, m);
+    const missing = a.checks.filter(c => c.status !== 'good');
+    return `<article class="slide">${no()}
+      <span class="eyebrow">Power Plan · ${esc(a.name)}</span>
+      <h2>${esc(a.plain)}</h2>
+      <div class="three">
+        <div class="col">
+          <h3>Where you are today</h3>
+          <ul class="facts">${facts.map(f => `<li><span class="k">${esc(f[0])}</span><span class="v">${esc(f[1])}</span></li>`).join('')}</ul>
+        </div>
+        <div class="col">
+          <h3>Where you could be</h3>
+          <div class="couldbe"><div class="big">${could.big}${could.small ? `<small>${esc(could.small)}</small>` : ''}</div><p>${esc(could.text)}</p></div>
+        </div>
+        <div class="col">
+          <h3>What might be missing</h3>
+          <ul class="missing">${missing.length ? missing.map(c => `<li class="${c.status}"><i class="ic" aria-hidden="true">${chipIcon[c.status]}</i><div><b>${esc(c.title)}</b><span>${esc(c.why)}</span></div></li>`).join('') : '<li class="none">Nothing stands out here. Keep doing what you are doing.</li>'}</ul>
+        </div>
+      </div>
+      ${a.id === 'wealth' && m.investable > 0 ? `<div class="fig" style="margin-top:28px"><h3>Two paths for what you have invested</h3><div class="cap">Same ${m.A.growth}% growth on both lines. The only difference is capturing the items in this plan.</div>${lineChart(m, 'projDeck')}</div>` : ''}
+      ${a.good.length ? `<div class="well"><span class="lbl">Doing well</span>${a.good.map(chip).join('')}</div>` : ''}
+    </article>`;
+  }
+
+  function areaFacts(id, m) {
+    const s = state;
+    if (id === 'protect') return [
+      ['Cash on hand', `${money(m.cash)} · ${m.efMonths.toFixed(1)} months`],
+      ['Life insurance in place', money(m.lifeCoverage)],
+      ['Disability would pay', `${money(round100(m.disTotalMo))} / month`],
+      ['Pay not covered by group disability', money(round1000(m.disUninsuredPay)) + ' / year'],
+      ['Umbrella coverage', n(s.umbrella) > 0 ? money(s.umbrella) : 'None'],
+      ['Tied to one employer', `${moneyShort(m.employerOwned)} owned + ${moneyShort(m.employerUnvested)} unvested`],
+    ];
+    if (id === 'income') return [
+      ['Salary + bonus', money(m.cashComp)],
+      ['Stock that vests this year', money(m.vest1)],
+      ['Stock purchase plan', m.esppEnrolled ? `Enrolled at ${s.esppPct}%` : (m.disc > 0 ? `Not enrolled (${pct(m.disc)} discount)` : 'Not offered')],
+      ['401(k) contribution', `${s.k401Pct}% · match up to ${s.matchPct}%`],
+      ['Household savings rate', pct(m.savingsRate)],
+      ['Unassigned cash flow', money(round1000(m.cashflow)) + ' / year'],
+    ];
+    if (id === 'wealth') return [
+      ['Investable assets', money(m.investable)],
+      ['Home equity', money(n(s.home) - n(s.mortgage))],
+      ['Total debt', money(m.debts)],
+      ['Net worth', money(m.netWorth)],
+      ['Roth (tax-free) share of savings', pct(m.rothShare)],
+      ['Saving each year (with match)', money(m.savingsTotal)],
+    ];
+    if (id === 'estate') return m.docs.map(d => [d[0], d[1] ? 'In place' : 'Missing']).concat([['Living trust', s.hasTrust ? 'In place' : 'None']]);
+    if (id === 'tax') return [
+      ['Estimated federal bracket', pct(m.marginal)],
+      ['All-in tax rate (est.)', pct(m.effective)],
+      ['Withholding rate on stock vests', pct(m.withholdRate)],
+      ['Unused 401(k) room', money(m.k401Room)],
+      ['Unused HSA room', m.hsaEligible ? money(m.hsaRoom) : 'Not eligible'],
+      ['Charitable giving', money(s.charitable) + ' / year'],
+    ];
+    return [];
+  }
+
+  function areaCouldBe(a, m) {
+    const A = m.A;
+    if (a.id === 'protect') {
+      const once = a.once;
+      return once > 0
+        ? { big: moneyShort(once), small: 'of coverage or cushion to close', text: 'A plan where the emergency fund, insurance, and company stock exposure each sit where they should, so one bad year does not undo ten good ones.' }
+        : { big: 'Covered', small: '', text: 'The safety net is in place. The job now is to keep it sized to income as pay grows.' };
+    }
+    if (a.id === 'income') {
+      return a.annual > 0
+        ? { big: money(round100(a.annual)), small: 'per year, put to work', text: 'Every part of pay, salary, bonus, match, and stock, given a job the day it arrives, so nothing leaks.' }
+        : { big: 'Working', small: '', text: 'Pay is already doing its job. The next step is protecting that habit as equity grows.' };
+    }
+    if (a.id === 'wealth') {
+      return { big: moneyShort(m.projCould), small: `by age ${A.retireAge}, versus ${moneyShort(m.projNow)} on the current path`, text: m.extraAnnual > 0 ? 'Same growth assumption on both paths. The difference comes only from capturing what this plan found.' : 'Steady growth from the savings already in place.' };
+    }
+    if (a.id === 'estate') {
+      const total = m.docs.length;
+      return m.docsDone === total
+        ? { big: 'Complete', small: '', text: 'The documents are done. A review every few years and after every big life change keeps them current.' }
+        : { big: `${m.docsDone} of ${total}`, small: 'core documents in place today', text: 'A complete set of documents, with every account naming the right person, so decisions stay in the family.' };
+    }
+    if (a.id === 'tax') {
+      return a.annual > 0
+        ? { big: money(round100(a.annual)), small: 'per year of estimated tax savings', text: 'A calendar that plans around vest dates and uses every account the employer already offers, instead of finding out each April.' }
+        : { big: 'Efficient', small: '', text: 'The accounts are being used well. Timing around vest dates is the remaining lever.' };
+    }
+    return { big: '', small: '', text: '' };
+  }
+
+  /* ---------- Charts (inline SVG / HTML) ---------- */
+  function stackedBar(parts) {
+    const total = parts.reduce((t, p) => t + p[1], 0) || 1;
+    const W = 600, H = 40, gap = 2;
+    let x = 0;
+    const segs = parts.filter(p => p[1] > 0).map((p, k, arr) => {
+      const w = Math.max(0, p[1] / total * W - (k < arr.length - 1 ? gap : 0));
+      const seg = `<rect x="${x}" y="0" width="${w}" height="${H}" rx="3" fill="${p[2]}" data-tip="${esc(p[0])}: ${money(p[1])} (${pct(p[1] / total)})"></rect>`;
+      x += w + gap;
+      return seg;
+    }).join('');
+    const legend = parts.map(p => `<span><i class="sw" style="background:${p[2]}"></i>${esc(p[0])} <b class="num">${moneyShort(p[1])}</b> (${pct(p[1] / total)})</span>`).join('');
+    return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Pay mix">${segs || `<rect x="0" y="0" width="${W}" height="${H}" rx="3" fill="var(--surface-2)"></rect>`}</svg><div class="legend">${legend}</div>`;
+  }
+  function barList(rows) {
+    const max = Math.max(1, ...rows.map(r => r[1]));
+    return `<div class="barlist">${rows.map(r => `<span class="y">${esc(r[0])}</span><div class="track"><div class="bar" style="width:${(r[1] / max * 100).toFixed(1)}%" data-tip="${esc(r[0])}: ${money(r[1])}"></div></div><span class="v">${moneyShort(r[1])}</span>`).join('')}</div>`;
+  }
+  function meter(value, threshold) {
+    const max = Math.max(0.5, Math.ceil(value * 10) / 10, threshold * 2);
+    const w = clamp(value / max * 100, 0, 100);
+    const t = clamp(threshold / max * 100, 0, 100);
+    const fill = value > threshold * 2 ? 'var(--crit)' : value > threshold ? 'var(--warn)' : 'var(--s1)';
+    return `<div class="meter"><div class="fill" style="width:${w.toFixed(1)}%;background:${fill}" data-tip="Company stock: ${pct(value)} of investable assets"></div><div class="mark" style="left:${t.toFixed(1)}%"></div></div>
+      <div class="meter-lbl"><span>0%</span><span>Guideline ${pct(threshold)}</span><span>${pct(max)}</span></div>`;
+  }
+  function lineChart(m, id) {
+    const W = 640, H = 300, L = 62, R = 90, T = 18, B = 34;
+    const yrs = m.years;
+    const maxV = Math.max(1, ...m.pathCould, ...m.pathNow) * 1.05;
+    const step = niceStep(maxV / 4);
+    const yTop = Math.ceil(maxV / step) * step;
+    const xs = i => L + (i / yrs) * (W - L - R);
+    const ys = v => T + (1 - v / yTop) * (H - T - B);
+    const path = arr => arr.map((v, i) => `${i ? 'L' : 'M'}${xs(i).toFixed(1)},${ys(v).toFixed(1)}`).join(' ');
+    let grid = '', ticks = '';
+    for (let v = 0; v <= yTop + 1; v += step) {
+      grid += `<line x1="${L}" x2="${W - R}" y1="${ys(v).toFixed(1)}" y2="${ys(v).toFixed(1)}" stroke="var(--grid)" stroke-width="1"></line>`;
+      ticks += `<text x="${L - 8}" y="${(ys(v) + 4).toFixed(1)}" text-anchor="end" font-size="11" fill="var(--ink-3)">${moneyShort(v)}</text>`;
+    }
+    const xt = [0, Math.round(yrs / 2), yrs].map(i => `<text x="${xs(i).toFixed(1)}" y="${H - 10}" text-anchor="middle" font-size="11" fill="var(--ink-3)">Age ${m.age + i}</text>`).join('');
+    const endNow = ys(m.pathNow[yrs]), endCould = ys(m.pathCould[yrs]);
+    const sep = Math.abs(endNow - endCould) < 16;
+    const lblNow = `<text x="${W - R + 10}" y="${(endNow + (sep ? 12 : 4)).toFixed(1)}" font-size="12" font-weight="600" fill="var(--ink)">${moneyShort(m.pathNow[yrs])}</text>`;
+    const lblCould = `<text x="${W - R + 10}" y="${(endCould + (sep ? -6 : 4)).toFixed(1)}" font-size="12" font-weight="600" fill="var(--ink)">${moneyShort(m.pathCould[yrs])}</text>`;
+    return `<svg id="${id}" class="proj" viewBox="0 0 ${W} ${H}" role="img" aria-label="Investable assets, current path versus could-be path" data-yrs="${yrs}" data-l="${L}" data-r="${R}">
+      ${grid}${ticks}${xt}
+      <line x1="${L}" x2="${W - R}" y1="${ys(0)}" y2="${ys(0)}" stroke="var(--line)" stroke-width="1"></line>
+      <path d="${path(m.pathCould)}" fill="none" stroke="var(--s2)" stroke-width="2" stroke-linejoin="round"></path>
+      <path d="${path(m.pathNow)}" fill="none" stroke="var(--s1)" stroke-width="2" stroke-linejoin="round"></path>
+      <circle cx="${xs(yrs).toFixed(1)}" cy="${endCould.toFixed(1)}" r="4" fill="var(--s2)" stroke="var(--surface)" stroke-width="2"></circle>
+      <circle cx="${xs(yrs).toFixed(1)}" cy="${endNow.toFixed(1)}" r="4" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"></circle>
+      ${lblCould}${lblNow}
+      <line class="cross" x1="0" x2="0" y1="${T}" y2="${H - B}" stroke="var(--ink-3)" stroke-width="1" visibility="hidden"></line>
+      <rect x="${L}" y="${T}" width="${W - L - R}" height="${H - T - B}" fill="transparent"></rect>
+    </svg>
+    <div class="legend"><span><i class="sw line" style="background:var(--s1)"></i>Current path</span><span><i class="sw line" style="background:var(--s2)"></i>Could be</span></div>`;
+  }
+  function niceStep(raw) {
+    const p = Math.pow(10, Math.floor(Math.log10(raw)));
+    const f = raw / p;
+    return (f <= 1 ? 1 : f <= 2 ? 2 : f <= 2.5 ? 2.5 : f <= 5 ? 5 : 10) * p;
+  }
+
+  const tip = $('#tip');
+  function showTip(text, x, y) {
+    tip.textContent = text; tip.hidden = false;
+    const r = tip.getBoundingClientRect();
+    const left = clamp(x + 14, 8, window.innerWidth - r.width - 8);
+    const top = y - r.height - 12 < 8 ? y + 16 : y - r.height - 12;
+    tip.style.left = left + 'px'; tip.style.top = top + 'px';
+  }
+  function hideTip() { tip.hidden = true; }
+  function wireCharts() {
+    document.querySelectorAll('[data-tip]').forEach(el => {
+      el.addEventListener('mousemove', e => showTip(el.dataset.tip, e.clientX, e.clientY));
+      el.addEventListener('mouseleave', hideTip);
+    });
+    document.querySelectorAll('svg.proj').forEach(svg => {
+      const yrs = Number(svg.dataset.yrs), L = Number(svg.dataset.l), R = Number(svg.dataset.r);
+      const cross = svg.querySelector('.cross');
+      svg.addEventListener('mousemove', e => {
+        const box = svg.getBoundingClientRect();
+        const sx = 640 / box.width;
+        const x = (e.clientX - box.left) * sx;
+        const i = clamp(Math.round((x - L) / (640 - L - R) * yrs), 0, yrs);
+        const cx = L + (i / yrs) * (640 - L - R);
+        cross.setAttribute('x1', cx); cross.setAttribute('x2', cx); cross.setAttribute('visibility', 'visible');
+        showTip(`Age ${model.age + i} · Current ${moneyShort(model.pathNow[i])} · Could be ${moneyShort(model.pathCould[i])}`, e.clientX, e.clientY);
+      });
+      svg.addEventListener('mouseleave', () => { cross.setAttribute('visibility', 'hidden'); hideTip(); });
+    });
+  }
+
+  /* =========================================================
+     8. RENDER - advisor notes (private)
+     ========================================================= */
+  function renderNotes(m) {
+    const A = m.A;
+    const html = [`<div class="panel">
+      <span class="private-tag">Private · not in the deck</span>
+      <h2 style="font-family:var(--display);font-size:24px;font-weight:600;margin-top:8px">Advisor working notes</h2>
+      <p style="color:var(--ink-2);margin-top:6px;max-width:70ch">The playbook behind each item on the presentation, with the math. Use it to prepare, not to hand over.</p>
+    </div>`];
+    for (const a of m.areas) {
+      html.push(`<div class="panel note-area">
+        <h2>${esc(a.name)}</h2>
+        <div class="sub">${a.good.length} doing well · ${a.warn.length} worth a look · ${a.gap.length} gaps${a.annual > 0 ? ' · est. ' + money(round100(a.annual)) + '/yr' : ''}${a.once > 0 ? ' · ' + money(round1000(a.once)) + ' coverage/one-time' : ''}</div>
+        ${a.checks.map(c => `<div class="note-item">
+          <div>${chip(c)}</div>
+          <div><div class="t">${esc(c.title)}${c.value > 0 && c.status !== 'good' ? ` <span class="num" style="color:var(--ink-3);font-weight:500">· ${money(round100(c.value))}${c.kind === 'yr' ? '/yr' : c.kind === 'info' ? ' (for context, not summed)' : ''}</span>` : ''}</div>
+            <div class="d">${esc(c.why)}</div>
+            ${c.play ? `<div class="p"><b>Playbook:</b> ${esc(c.play)}</div>` : ''}</div>
+        </div>`).join('')}
+      </div>`);
+    }
+    html.push(`<div class="panel note-area">
+      <h2>Projection detail</h2>
+      <div class="sub">Investable assets, ${m.years} years to age ${A.retireAge}, ${A.growth}% growth on both paths</div>
+      <div class="fig" style="margin-top:12px">${lineChart(m, 'projNotes')}</div>
+      <dl class="kv" style="margin-top:14px;max-width:460px">
+        <dt>Starting investable assets</dt><dd>${money(m.investable)}</dd>
+        <dt>Current yearly savings (with match)</dt><dd>${money(m.savingsTotal)}</dd>
+        <dt>Added on the "could be" path</dt><dd>${money(m.extraAnnual)}</dd>
+        <dt>&nbsp;&nbsp;Missed match</dt><dd>${money(m.missedMatch)}</dd>
+        <dt>&nbsp;&nbsp;ESPP benefit not captured</dt><dd>${money(m.esppEnrolled ? 0 : m.esppPotential)}</dd>
+        <dt>&nbsp;&nbsp;Tax saved by filling 401(k) room</dt><dd>${money(m.k401Room * m.marginal)}</dd>
+        <dt>&nbsp;&nbsp;Tax saved by filling HSA room</dt><dd>${money(m.hsaRoom * (m.marginal + 0.0765))}</dd>
+        <dt>&nbsp;&nbsp;Half of unassigned cash flow</dt><dd>${money(Math.max(0, m.cashflow) * 0.5)}</dd>
+        <dt>Current path at ${A.retireAge}</dt><dd>${money(m.projNow)}</dd>
+        <dt>Could-be path at ${A.retireAge}</dt><dd>${money(m.projCould)}</dd>
+      </dl>
+    </div>
+    <div class="panel note-area">
+      <h2>Tax math</h2>
+      <div class="sub">Rough on purpose. Use it to size the conversation, not to file a return.</div>
+      <dl class="kv" style="margin-top:12px;max-width:460px">
+        <dt>Household income</dt><dd>${money(m.household)}</dd>
+        <dt>Less 401(k) + HSA + standard deduction</dt><dd>${money(m.k401 + m.hsaContrib + m.stdDed)}</dd>
+        <dt>Estimated taxable income</dt><dd>${money(m.taxable)}</dd>
+        <dt>Federal (${A.taxYear} brackets)</dt><dd>${money(m.fed)}</dd>
+        <dt>FICA / Medicare (est.)</dt><dd>${money(m.fica)}</dd>
+        <dt>State at ${state.stateRate}%</dt><dd>${money(m.stateTax)}</dd>
+        <dt>Marginal federal rate</dt><dd>${pct(m.marginal)}</dd>
+        <dt>RSU withholding shortfall</dt><dd>${money(m.rsuWithholdGap)}</dd>
+        <dt>Roth IRA phase-out starts</dt><dd>${money(m.rothPhase)} (${m.overRoth ? 'over' : 'under'})</dd>
+      </dl>
+    </div>`);
+    $('#notes').innerHTML = html.join('');
+    wireCharts();
+  }
+
+  /* =========================================================
+     9. WIRING
+     ========================================================= */
+  let model;
+  function refresh() {
+    model = calc(state);
+    persist();
+    renderSnapshot(model);
+    renderDeck(model);
+    renderNotes(model);
+  }
+  function showView(v) {
+    document.querySelectorAll('.tab').forEach(t => t.setAttribute('aria-selected', String(t.dataset.view === v)));
+    $('#view-inputs').hidden = v !== 'inputs';
+    $('#view-deck').hidden = v !== 'deck';
+    $('#view-notes').hidden = v !== 'notes';
+    try { localStorage.setItem(STORE_KEY + ':view', v); } catch (e) {}
+    window.scrollTo({ top: 0 });
+  }
+  document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => showView(t.dataset.view)));
+
+  function toast(msg) {
+    const el = $('#toast'); el.textContent = msg; el.classList.add('show');
+    clearTimeout(toast._t); toast._t = setTimeout(() => el.classList.remove('show'), 1800);
+  }
+  $('#btnSample').addEventListener('click', () => { state = Object.assign({}, SAMPLE); fillForm(); refresh(); toast('Sample client loaded'); });
+  $('#btnClear').addEventListener('click', () => { state = Object.assign({}, BLANK); fillForm(); refresh(); showView('inputs'); toast('Blank client'); });
+  const printDeck = () => { showView('deck'); setTimeout(() => window.print(), 80); };
+  $('#btnPrint').addEventListener('click', printDeck);
+  $('#btnPrint2').addEventListener('click', printDeck);
+
+  const dlg = $('#jsonDialog');
+  $('#btnJson').addEventListener('click', () => { $('#jsonText').value = JSON.stringify(state, null, 2); dlg.showModal(); });
+  $('#jsonClose').addEventListener('click', () => dlg.close());
+  $('#jsonCopy').addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText($('#jsonText').value); toast('Copied'); }
+    catch (e) { $('#jsonText').select(); toast('Select all and copy'); }
+  });
+  $('#jsonLoad').addEventListener('click', () => {
+    try {
+      const obj = JSON.parse($('#jsonText').value);
+      if (!obj || typeof obj !== 'object') throw new Error('bad');
+      state = Object.assign({}, BLANK, obj);
+      fillForm(); refresh(); dlg.close(); toast('Client loaded');
+    } catch (e) { toast('That text is not a saved client. Paste the full copy.'); }
+  });
+
+  buildForm();
+  fillForm();
+  refresh();
+  let view = 'inputs';
+  try { view = localStorage.getItem(STORE_KEY + ':view') || 'inputs'; } catch (e) {}
+  showView(view);
+})();
+</script>
