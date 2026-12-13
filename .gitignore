@@ -9,3 +9,8 @@ build/
 *.db
 coverage/
 .cache/
+
+# Private LinkedIn data - never commit
+Connections.csv
+connections_categorized.csv
+connections_report.html
